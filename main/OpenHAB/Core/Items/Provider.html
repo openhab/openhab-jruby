@@ -4151,17 +4151,35 @@
 33
 34
 35
-36</pre>
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/openhab/core/items/provider.rb', line 30</span>
 
 <span class="keyword">def</span> <span class="function">remove</span>(item_name, recursive = <span class="predefined-constant">false</span>) <span class="comment"># rubocop:disable Style/OptionalBooleanParameter -- matches Java method</span>
-  <span class="keyword">return</span> <span class="predefined-constant">nil</span> <span class="keyword">unless</span> <span class="instance-variable">@elements</span>.key?(item_name)
-
-  item = <span class="keyword">super</span>(item_name)
-  item.members.each { |member| remove(member.name, <span class="predefined-constant">true</span>) } <span class="keyword">if</span> recursive &amp;&amp; item.is_a?(<span class="constant">GroupItem</span>)
-  item
+  <span class="constant">DSL</span>::<span class="constant">Items</span>::<span class="constant">Builder</span>::<span class="constant">Persistence</span>.synchronize <span class="keyword">do</span>
+    names = removal_names(item_name, recursive)
+    result = <span class="predefined-constant">nil</span>
+    <span class="keyword">begin</span>
+      names.each <span class="keyword">do</span> |name|
+        removed = <span class="keyword">super</span>(name)
+        result = removed <span class="keyword">if</span> name == item_name
+      <span class="keyword">end</span>
+      result
+    <span class="keyword">ensure</span>
+      names.reject! { |name| <span class="predefined-constant">self</span>.class.registry.get(name) }
+      <span class="constant">DSL</span>::<span class="constant">Items</span>::<span class="constant">Builder</span>::<span class="constant">Persistence</span>.remove(*names)
+    <span class="keyword">end</span>
+  <span class="keyword">end</span>
 <span class="keyword">end</span></pre>
     </td>
   </tr>
@@ -4173,7 +4191,7 @@
 </div>
 
         <footer>
-  Generated on Tue Nov 24 23:25:33 2026 by
+  Generated on Sun Nov 29 01:41:47 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>

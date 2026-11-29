@@ -4476,6 +4476,28 @@ Note that by default items are not persisted to storage, and will be removed whe
   number_item <span class="constant">OutdoorBrightness</span>, <span class="key">state</span>: <span class="integer">10_000</span> | <span class="string"><span class="delimiter">&quot;</span><span class="content">lx</span><span class="delimiter">&quot;</span></span>
 <span class="keyword">end</span>
 </code></pre>
+<p>Use <span class='object_link'><a href="OpenHAB/DSL/Items/ItemBuilder.html#persist-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#persist (method)">persist</a></span> to configure automatic state persistence:</p>
+<p><strong>Persistence must be configured through the UI to use this feature.</strong> The selected
+service must already have an editable configuration. Configurations supplied by
+<code>.persist</code> files are read-only through the framework and will raise an error.</p>
+<pre class="code ruby"><code class="ruby">items.build <span class="keyword">do</span>
+  number_item <span class="constant">Temperature</span>, <span class="key">persist</span>: <span class="symbol">:on_change</span>
+  number_item <span class="constant">Power</span> <span class="keyword">do</span>
+    persist <span class="symbol">:on_update</span>, <span class="key">service</span>: <span class="symbol">:influxdb</span>
+    persist <span class="key">every</span>: <span class="integer">5</span>.minutes, <span class="key">filter</span>: <span class="symbol">:within_range</span>
+  <span class="keyword">end</span>
+  number_item <span class="constant">Counter</span>, <span class="key">persist</span>: { <span class="key">cron</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">0 * * * * ?</span><span class="delimiter">&quot;</span></span> }
+<span class="keyword">end</span>
+</code></pre>
+<p>Strategies can also be an array, such as <code>%i[on_change restore_on_startup]</code>.
+The default persistence service is used unless <code>service:</code> is specified.
+<code>filter:</code> names an existing filter configured through the UI (such as
+<code>within_range</code> above).</p>
+<p>If the persistence service already has configuration for the item in question,
+it will be replaced. Conversely, if you don't define a persistence configuration
+in the builder, any existing configuration will be retained. Transient items
+created in Ruby will also remove their persistence configuration when the item
+is unloaded.</p>
 <h3 id="things">Things<a href="#things" aria-label="Link to heading 'Things'" data-heading-content="Things" class="header-anchor">#</a></h3>
 <p>The <span class='object_link'><a href="OpenHAB/DSL.html#things-class_method" title="OpenHAB::DSL.things (method)">things</a></span> object allows interactions with openHAB things.</p>
 <p>Get Thing Status:</p>
@@ -5392,7 +5414,7 @@ formatter = java.time.format.DateTimeFormatter.of_pattern(<span class="string"><
 </div></div>
 
         <footer>
-  Generated on Tue Nov 24 23:25:25 2026 by
+  Generated on Sun Nov 29 01:41:38 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>

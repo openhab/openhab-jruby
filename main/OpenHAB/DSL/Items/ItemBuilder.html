@@ -4557,7 +4557,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(type, name = nil, label = nil, provider:, dimension: nil, unit: nil, format: nil, range: nil, step: nil, read_only: nil, command_options: nil, state_options: nil, icon: nil, group: nil, groups: nil, tag: nil, tags: nil, autoupdate: nil, thing: nil, channel: nil, channels: nil, expire: nil, alexa: nil, ga: nil, homekit: nil, matter: nil, metadata: nil, state: nil)  &#x21d2; ItemBuilder </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(type, name = nil, label = nil, provider:, dimension: nil, unit: nil, format: nil, range: nil, step: nil, read_only: nil, command_options: nil, state_options: nil, icon: nil, group: nil, groups: nil, tag: nil, tags: nil, autoupdate: nil, thing: nil, channel: nil, channels: nil, expire: nil, alexa: nil, ga: nil, homekit: nil, matter: nil, metadata: nil, state: nil, persist: nil)  &#x21d2; ItemBuilder </a>
     
 
     
@@ -4619,6 +4619,29 @@
 
   
     <span class="summary_desc"><div class='inline'><p>Shortcut for adding Matter metadata.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#persist-instance_method" title="#persist (instance method)">#<strong>persist</strong>(strategies = [], service: nil, every: nil, cron: nil, filter: nil)  &#x21d2; void </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Configure automatic state persistence.</p>
 </div></span>
   
 </li>
@@ -4693,7 +4716,7 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(type, name = nil, label = nil, provider:, dimension: nil, unit: nil, format: nil, range: nil, step: nil, read_only: nil, command_options: nil, state_options: nil, icon: nil, group: nil, groups: nil, tag: nil, tags: nil, autoupdate: nil, thing: nil, channel: nil, channels: nil, expire: nil, alexa: nil, ga: nil, homekit: nil, matter: nil, metadata: nil, state: nil)  &#x21d2; <tt><span class='object_link'><a href="" title="OpenHAB::DSL::Items::ItemBuilder (class)">ItemBuilder</a></span></tt> 
+    #<strong>initialize</strong>(type, name = nil, label = nil, provider:, dimension: nil, unit: nil, format: nil, range: nil, step: nil, read_only: nil, command_options: nil, state_options: nil, icon: nil, group: nil, groups: nil, tag: nil, tags: nil, autoupdate: nil, thing: nil, channel: nil, channels: nil, expire: nil, alexa: nil, ga: nil, homekit: nil, matter: nil, metadata: nil, state: nil, persist: nil)  &#x21d2; <tt><span class='object_link'><a href="" title="OpenHAB::DSL::Items::ItemBuilder (class)">ItemBuilder</a></span></tt> 
   
 
   
@@ -5002,6 +5025,23 @@ Note the dimension must be properly capitalized.</p>
   
     <li>
       
+        <span class='name'>persist</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt><span class='object_link'><a href="../../../Array.html" title="Array (class)">Array</a></span>&lt;<span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span>&gt;</tt>, <tt>Hash</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Persistence strategies or options (see <span class='object_link'><a href="#persist-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#persist (method)">#persist</a></span>)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>state</span>
       
       
@@ -5039,13 +5079,6 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-323
-324
-325
-326
-327
-328
-329
 330
 331
 332
@@ -5125,10 +5158,24 @@ Note the dimension must be properly capitalized.</p>
 406
 407
 408
-409</pre>
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 323</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 330</span>
 
 <span class="keyword">def</span> <span class="function">initialize</span>(type,
                name = <span class="predefined-constant">nil</span>,
@@ -5157,7 +5204,8 @@ Note the dimension must be properly capitalized.</p>
                <span class="key">homekit</span>: <span class="predefined-constant">nil</span>,
                <span class="key">matter</span>: <span class="predefined-constant">nil</span>,
                <span class="key">metadata</span>: <span class="predefined-constant">nil</span>,
-               <span class="key">state</span>: <span class="predefined-constant">nil</span>)
+               <span class="key">state</span>: <span class="predefined-constant">nil</span>,
+               <span class="key">persist</span>: <span class="predefined-constant">nil</span>)
   raise <span class="constant">ArgumentError</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">`name` cannot be nil</span><span class="delimiter">&quot;</span></span> <span class="keyword">if</span> name.nil?
 
   <span class="keyword">if</span> dimension
@@ -5207,6 +5255,12 @@ Note the dimension must be properly capitalized.</p>
   <span class="predefined-constant">self</span>.homekit(homekit) <span class="keyword">if</span> homekit
   <span class="predefined-constant">self</span>.matter(matter) <span class="keyword">if</span> matter
   <span class="predefined-constant">self</span>.state = state
+  <span class="instance-variable">@persistence</span> = []
+  <span class="keyword">if</span> persist.is_a?(<span class="constant">Hash</span>)
+    <span class="predefined-constant">self</span>.persist(**persist)
+  <span class="keyword">elsif</span> persist
+    <span class="predefined-constant">self</span>.persist(persist)
+  <span class="keyword">end</span>
 
   <span class="predefined-constant">self</span>.group(*group)
   <span class="predefined-constant">self</span>.groups(*groups)
@@ -5277,12 +5331,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-253
-254
-255</pre>
+258
+259
+260</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 253</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 258</span>
 
 <span class="keyword">def</span> <span class="function">autoupdate</span>
   <span class="instance-variable">@autoupdate</span>
@@ -5339,7 +5393,7 @@ Note the dimension must be properly capitalized.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 268</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 273</span>
 
 </pre>
     </td>
@@ -5388,12 +5442,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-243
-244
-245</pre>
+248
+249
+250</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 243</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 248</span>
 
 <span class="keyword">def</span> <span class="function">command_options</span>
   <span class="instance-variable">@command_options</span>
@@ -5444,12 +5498,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-219
-220
-221</pre>
+224
+225
+226</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 219</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 224</span>
 
 <span class="keyword">def</span> <span class="function">dimension</span>
   <span class="instance-variable">@dimension</span>
@@ -5500,12 +5554,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-229
-230
-231</pre>
+234
+235
+236</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 229</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 234</span>
 
 <span class="keyword">def</span> <span class="function">format</span>
   <span class="instance-variable">@format</span>
@@ -5562,7 +5616,7 @@ If a hash, keys are commands, and values are labels</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 272</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 277</span>
 
 </pre>
     </td>
@@ -5610,12 +5664,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-250
-251
-252</pre>
+255
+256
+257</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 250</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 255</span>
 
 <span class="keyword">def</span> <span class="function">icon</span>
   <span class="instance-variable">@icon</span>
@@ -5665,12 +5719,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-213
-214
-215</pre>
+218
+219
+220</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 213</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 218</span>
 
 <span class="keyword">def</span> <span class="function">label</span>
   <span class="instance-variable">@label</span>
@@ -5719,12 +5773,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-258
-259
-260</pre>
+263
+264
+265</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 258</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 263</span>
 
 <span class="keyword">def</span> <span class="function">metadata</span>
   <span class="instance-variable">@metadata</span>
@@ -5774,12 +5828,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-210
-211
-212</pre>
+215
+216
+217</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 210</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 215</span>
 
 <span class="keyword">def</span> <span class="function">name</span>
   <span class="instance-variable">@name</span>
@@ -5829,12 +5883,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-232
-233
-234</pre>
+237
+238
+239</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 232</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 237</span>
 
 <span class="keyword">def</span> <span class="function">range</span>
   <span class="instance-variable">@range</span>
@@ -5888,12 +5942,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-238
-239
-240</pre>
+243
+244
+245</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 238</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 243</span>
 
 <span class="keyword">def</span> <span class="function">read_only</span>
   <span class="instance-variable">@read_only</span>
@@ -5944,12 +5998,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-264
-265
-266</pre>
+269
+270
+271</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 264</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 269</span>
 
 <span class="keyword">def</span> <span class="function">state</span>
   <span class="instance-variable">@state</span>
@@ -6000,12 +6054,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-247
-248
-249</pre>
+252
+253
+254</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 247</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 252</span>
 
 <span class="keyword">def</span> <span class="function">state_options</span>
   <span class="instance-variable">@state_options</span>
@@ -6055,12 +6109,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-235
-236
-237</pre>
+240
+241
+242</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 235</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 240</span>
 
 <span class="keyword">def</span> <span class="function">step</span>
   <span class="instance-variable">@step</span>
@@ -6117,7 +6171,7 @@ If a hash, keys are commands, and values are labels</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 275</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 280</span>
 
 </pre>
     </td>
@@ -6169,12 +6223,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-256
-257
-258</pre>
+261
+262
+263</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 256</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 261</span>
 
 <span class="keyword">def</span> <span class="function">thing</span>
   <span class="instance-variable">@thing</span>
@@ -6232,12 +6286,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-207
-208
-209</pre>
+212
+213
+214</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 207</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 212</span>
 
 <span class="keyword">def</span> <span class="function">type</span>
   <span class="instance-variable">@type</span>
@@ -6287,12 +6341,12 @@ If a hash, keys are commands, and values are labels</p>
       <pre class="lines">
 
 
-223
-224
-225</pre>
+228
+229
+230</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 223</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 228</span>
 
 <span class="keyword">def</span> <span class="function">unit</span>
   <span class="instance-variable">@unit</span>
@@ -6380,7 +6434,7 @@ If a hash, keys are commands, and values are labels</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 472</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 524</span>
 
 </pre>
     </td>
@@ -6630,29 +6684,29 @@ channel, and the second element being a config hash.</p>
       <pre class="lines">
 
 
-575
-576
-577
-578
-579
-580
-581
-582
-583
-584
-585
-586
-587
-588
-589
-590
-591
-592
-593
-594</pre>
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 575</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 627</span>
 
 <span class="keyword">def</span> <span class="function">channel</span>(*channels)
   <span class="keyword">return</span> <span class="instance-variable">@channels</span> <span class="keyword">if</span> channels.empty?
@@ -6858,33 +6912,33 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-627
-628
-629
-630
-631
-632
-633
-634
-635
-636
-637
-638
-639
-640
-641
-642
-643
-644
-645
-646
-647
-648
-649
-650</pre>
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 627</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 679</span>
 
 <span class="keyword">def</span> <span class="function">expire</span>(*args, <span class="key">command</span>: <span class="predefined-constant">nil</span>, <span class="key">state</span>: <span class="predefined-constant">nil</span>, <span class="key">ignore_state_updates</span>: <span class="predefined-constant">nil</span>, <span class="key">ignore_commands</span>: <span class="predefined-constant">nil</span>)
   <span class="keyword">unless</span> (<span class="integer">0</span>..<span class="integer">2</span>).cover?(args.length)
@@ -6986,7 +7040,7 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 483</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 535</span>
 
 </pre>
     </td>
@@ -7161,20 +7215,20 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-459
-460
-461
-462
-463
-464
-465
-466
-467
-468
-469</pre>
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 459</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 511</span>
 
 <span class="keyword">def</span> <span class="function">group</span>(*groups)
   <span class="keyword">return</span> <span class="instance-variable">@groups</span> <span class="keyword">if</span> groups.empty?
@@ -7263,7 +7317,7 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 494</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 546</span>
 
 </pre>
     </td>
@@ -7308,17 +7362,17 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-734
-735
-736
-737
-738
-739
-740
-741</pre>
+786
+787
+788
+789
+790
+791
+792
+793</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 734</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 786</span>
 
 <span class="keyword">def</span> <span class="function">inspect</span>
   s = <span class="string"><span class="delimiter">&quot;</span><span class="content">#&lt;OpenHAB::Core::Items::</span><span class="inline"><span class="inline-delimiter">#{</span>inspect_type<span class="inline-delimiter">}</span></span><span class="content">ItemBuilder</span><span class="inline"><span class="inline-delimiter">#{</span>type_details<span class="inline-delimiter">}</span></span><span class="content"> </span><span class="inline"><span class="inline-delimiter">#{</span>name<span class="inline-delimiter">}</span></span><span class="content"> </span><span class="inline"><span class="inline-delimiter">#{</span>label.inspect<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span>
@@ -7401,21 +7455,203 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-516
-517
-518
-519
-520
-521</pre>
+568
+569
+570
+571
+572
+573</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 516</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 568</span>
 
 <span class="symbol"><span class="delimiter">%i[</span><span class="content">alexa ga homekit matter</span><span class="delimiter">]</span></span>.each <span class="keyword">do</span> |shortcut|
   define_method(shortcut) <span class="keyword">do</span> |value = <span class="predefined-constant">nil</span>, config = <span class="predefined-constant">nil</span>|
     value, config = value <span class="keyword">if</span> value.is_a?(<span class="constant">Array</span>)
     metadata[shortcut] = [value, config]
   <span class="keyword">end</span>
+<span class="keyword">end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="persist-instance_method">
+  
+    #<strong>persist</strong>(strategies = [], service: nil, every: nil, cron: nil, filter: nil)  &#x21d2; <tt>void</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p class="note returns_void">This method returns an undefined value.</p><p>Configure automatic state persistence.</p>
+<p>Persistence must be configured through the UI to use this feature. The selected
+service must already have an editable configuration. Configurations supplied by
+<code>.persist</code> files are read-only through the framework and will raise an error.</p>
+<p>If the persistence service already has configuration for this item, it will be
+replaced. If no persistence configuration is defined in the builder, any existing
+configuration is retained. Transient items created in Ruby also remove their
+persistence configuration when the item is unloaded.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+      <pre class="example code"><code>items.build <span class="keyword">do</span>
+  number_item <span class="constant">Temperature</span>, <span class="key">persist</span>: <span class="symbol">:on_change</span>
+  number_item <span class="constant">Power</span> <span class="keyword">do</span>
+    persist <span class="symbol">:on_update</span>, <span class="key">service</span>: <span class="symbol">:influxdb</span>
+    persist <span class="key">every</span>: <span class="integer">5</span>.minutes, <span class="key">filter</span>: <span class="symbol">:within_range</span>
+  <span class="keyword">end</span>
+  number_item <span class="constant">Counter</span>, <span class="key">persist</span>: { <span class="key">cron</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">0 * * * * ?</span><span class="delimiter">&quot;</span></span> }
+<span class="keyword">end</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>strategies</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt><span class='object_link'><a href="../../../Array.html" title="Array (class)">Array</a></span>&lt;<span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span>&gt;</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>[]</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p><code>:on_change</code>, <code>:on_update</code>,
+<code>:restore_on_startup</code>, or <code>:forecast</code></p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>service</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Persistence service, or the default service</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>every</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="../../CoreExt/Java/Duration.html" title="OpenHAB::CoreExt::Java::Duration (class)">Duration</a></span></tt>, <tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Persistence interval</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>cron</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Cron expression for persistence</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>filter</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt><span class='object_link'><a href="../../../Array.html" title="Array (class)">Array</a></span>&lt;String, <span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span>&gt;</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Names of existing filters configured through the UI</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>FrozenError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>The service configuration is not editable through the framework</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>ArgumentError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>The service has no configuration, or an option is invalid</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+454
+455
+456</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 454</span>
+
+<span class="keyword">def</span> <span class="function">persist</span>(strategies = [], <span class="key">service</span>: <span class="predefined-constant">nil</span>, <span class="key">every</span>: <span class="predefined-constant">nil</span>, <span class="key">cron</span>: <span class="predefined-constant">nil</span>, <span class="key">filter</span>: <span class="predefined-constant">nil</span>)
+  <span class="instance-variable">@persistence</span> &lt;&lt; <span class="constant">Builder</span>::<span class="constant">Persistence</span>.declaration(strategies, <span class="key">service</span>:, <span class="key">every</span>:, <span class="key">cron</span>:, <span class="key">filter</span>:)
 <span class="keyword">end</span></pre>
     </td>
   </tr>
@@ -7589,14 +7825,14 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-436
-437
-438
-439
-440</pre>
+488
+489
+490
+491
+492</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 436</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 488</span>
 
 <span class="keyword">def</span> <span class="function">tag</span>(*tags)
   <span class="keyword">return</span> <span class="instance-variable">@tags</span> <span class="keyword">if</span> tags.empty?
@@ -7646,12 +7882,12 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
       <pre class="lines">
 
 
-416
-417
-418</pre>
+468
+469
+470</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 416</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 468</span>
 
 <span class="keyword">def</span> <span class="function">to_s</span>
   label || name
@@ -7666,7 +7902,7 @@ expire <span class="integer">5</span>.minutes, <span class="key">state</span>: <
 </div>
 
         <footer>
-  Generated on Tue Nov 24 23:25:31 2026 by
+  Generated on Sun Nov 29 01:41:45 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>

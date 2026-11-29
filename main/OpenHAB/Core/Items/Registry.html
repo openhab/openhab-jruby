@@ -4406,7 +4406,7 @@ wasn't created by the current provider.</p>
   <div class="discussion">
     <p>Remove an item.</p>
 <p>The item must be a managed item (typically created by Ruby or in the UI).</p>
-<p>Any associated metadata or channel links are also removed.</p>
+<p>Any associated metadata, channel links, or editable persistence entries are also removed.</p>
 
 
   </div>
@@ -4484,26 +4484,46 @@ wasn't created by the current provider.</p>
 82
 83
 84
-85</pre>
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/openhab/core/items/registry.rb', line 70</span>
 
 <span class="keyword">def</span> <span class="function">remove</span>(item_name, <span class="key">recursive</span>: <span class="predefined-constant">false</span>)
-  item_name = item_name.name <span class="keyword">if</span> item_name.is_a?(<span class="constant">Item</span>)
-  provider = <span class="constant">Provider</span>.registry.provider_for(item_name)
-  <span class="keyword">unless</span> provider.is_a?(<span class="constant">ManagedProvider</span>)
-    raise <span class="string"><span class="delimiter">&quot;</span><span class="content">Cannot remove item </span><span class="inline"><span class="inline-delimiter">#{</span>item_name<span class="inline-delimiter">}</span></span><span class="content"> from non-managed provider </span><span class="inline"><span class="inline-delimiter">#{</span>provider.inspect<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span>
-  <span class="keyword">end</span>
+  <span class="constant">DSL</span>::<span class="constant">Items</span>::<span class="constant">Builder</span>::<span class="constant">Persistence</span>.synchronize <span class="keyword">do</span>
+    item_name = item_name.name <span class="keyword">if</span> item_name.is_a?(<span class="constant">Item</span>)
+    provider = <span class="constant">Provider</span>.registry.provider_for(item_name)
+    <span class="keyword">unless</span> provider.is_a?(<span class="constant">ManagedProvider</span>)
+      raise <span class="string"><span class="delimiter">&quot;</span><span class="content">Cannot remove item </span><span class="inline"><span class="inline-delimiter">#{</span>item_name<span class="inline-delimiter">}</span></span><span class="content"> from non-managed provider </span><span class="inline"><span class="inline-delimiter">#{</span>provider.inspect<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span>
+    <span class="keyword">end</span>
 
-  <span class="constant">Metadata</span>::<span class="constant">Provider</span>.registry.providers.grep(<span class="constant">ManagedProvider</span>).each <span class="keyword">do</span> |managed_provider|
-    managed_provider.remove_item_metadata(item_name)
-  <span class="keyword">end</span>
+    <span class="constant">Metadata</span>::<span class="constant">Provider</span>.registry.providers.grep(<span class="constant">ManagedProvider</span>).each <span class="keyword">do</span> |managed_provider|
+      managed_provider.remove_item_metadata(item_name)
+    <span class="keyword">end</span>
 
-  <span class="constant">Things</span>::<span class="constant">Links</span>::<span class="constant">Provider</span>.registry.providers.grep(<span class="constant">ManagedProvider</span>).each <span class="keyword">do</span> |managed_provider|
-    managed_provider.remove_links_for_item(item_name) <span class="keyword">if</span> managed_provider.respond_to?(<span class="symbol">:remove_links_for_item</span>)
+    <span class="constant">Things</span>::<span class="constant">Links</span>::<span class="constant">Provider</span>.registry.providers.grep(<span class="constant">ManagedProvider</span>).each <span class="keyword">do</span> |managed_provider|
+      managed_provider.remove_links_for_item(item_name) <span class="keyword">if</span> managed_provider.respond_to?(<span class="symbol">:remove_links_for_item</span>)
+    <span class="keyword">end</span>
+    <span class="keyword">return</span> provider.remove(item_name, recursive) <span class="keyword">if</span> provider.is_a?(<span class="constant">Provider</span>)
+
+    names = recursive ? provider.all.map(&amp;<span class="symbol">:name</span>) : [item_name]
+    <span class="keyword">begin</span>
+      provider.remove(item_name, recursive)
+    <span class="keyword">ensure</span>
+      names.reject! { |name| <span class="constant">Provider</span>.registry.get(name) }
+      <span class="constant">DSL</span>::<span class="constant">Items</span>::<span class="constant">Builder</span>::<span class="constant">Persistence</span>.remove(*names)
+    <span class="keyword">end</span>
   <span class="keyword">end</span>
-  provider.remove(item_name, recursive)
 <span class="keyword">end</span></pre>
     </td>
   </tr>
@@ -4568,7 +4588,7 @@ wasn't created by the current provider.</p>
 </div>
 
         <footer>
-  Generated on Tue Nov 24 23:25:33 2026 by
+  Generated on Sun Nov 29 01:41:47 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>

@@ -4139,7 +4139,7 @@ items will automatically be a member of this group.</p>
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="ItemBuilder.html" title="OpenHAB::DSL::Items::ItemBuilder (class)">ItemBuilder</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="ItemBuilder.html#alexa-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#alexa (method)">#alexa</a></span>, <span class='object_link'><a href="ItemBuilder.html#channel-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#channel (method)">#channel</a></span>, <span class='object_link'><a href="ItemBuilder.html#expire-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#expire (method)">#expire</a></span>, <span class='object_link'><a href="ItemBuilder.html#ga-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#ga (method)">#ga</a></span>, <span class='object_link'><a href="ItemBuilder.html#group-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#group (method)">#group</a></span>, <span class='object_link'><a href="ItemBuilder.html#homekit-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#homekit (method)">#homekit</a></span>, <span class='object_link'><a href="ItemBuilder.html#inspect-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#inspect (method)">#inspect</a></span>, <span class='object_link'><a href="ItemBuilder.html#matter-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#matter (method)">#matter</a></span>, <span class='object_link'><a href="ItemBuilder.html#tag-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#tag (method)">#tag</a></span>, <span class='object_link'><a href="ItemBuilder.html#to_s-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#to_s (method)">#to_s</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="ItemBuilder.html#alexa-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#alexa (method)">#alexa</a></span>, <span class='object_link'><a href="ItemBuilder.html#channel-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#channel (method)">#channel</a></span>, <span class='object_link'><a href="ItemBuilder.html#expire-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#expire (method)">#expire</a></span>, <span class='object_link'><a href="ItemBuilder.html#ga-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#ga (method)">#ga</a></span>, <span class='object_link'><a href="ItemBuilder.html#group-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#group (method)">#group</a></span>, <span class='object_link'><a href="ItemBuilder.html#homekit-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#homekit (method)">#homekit</a></span>, <span class='object_link'><a href="ItemBuilder.html#inspect-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#inspect (method)">#inspect</a></span>, <span class='object_link'><a href="ItemBuilder.html#matter-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#matter (method)">#matter</a></span>, <span class='object_link'><a href="ItemBuilder.html#persist-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#persist (method)">#persist</a></span>, <span class='object_link'><a href="ItemBuilder.html#tag-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#tag (method)">#tag</a></span>, <span class='object_link'><a href="ItemBuilder.html#to_s-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#to_s (method)">#to_s</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -4474,6 +4474,21 @@ Note the dimension must be properly capitalized.</p>
   
     <li>
       
+        <span class='name'>persist</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span></tt>, <tt><span class='object_link'><a href="../../../Array.html" title="Array (class)">Array</a></span>&lt;<span class='object_link'><a href="../../../Symbol.html" title="Symbol (class)">Symbol</a></span>&gt;</tt>, <tt>Hash</tt>, <tt>nil</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Persistence strategies or options (see <span class='object_link'><a href="ItemBuilder.html#persist-instance_method" title="OpenHAB::DSL::Items::ItemBuilder#persist (method)">ItemBuilder#persist</a></span>)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>state</span>
       
       
@@ -4509,17 +4524,17 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-809
-810
-811
-812
-813
-814
-815
-816</pre>
+861
+862
+863
+864
+865
+866
+867
+868</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 809</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 861</span>
 
 <span class="keyword">def</span> <span class="function">initialize</span>(*, <span class="key">type</span>: <span class="predefined-constant">nil</span>, <span class="key">function</span>: <span class="predefined-constant">nil</span>, <span class="key">thing</span>: <span class="predefined-constant">nil</span>, **)
   raise <span class="constant">ArgumentError</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">invalid function </span><span class="inline"><span class="inline-delimiter">#{</span>function<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span> <span class="keyword">if</span> function &amp;&amp; !function.match?(<span class="constant">FUNCTION_REGEX</span>)
@@ -4589,12 +4604,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-790
-791
-792</pre>
+842
+843
+844</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 790</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 842</span>
 
 <span class="keyword">def</span> <span class="function">function</span>
   <span class="instance-variable">@function</span>
@@ -4644,12 +4659,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-799
-800
-801</pre>
+851
+852
+853</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 799</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 851</span>
 
 <span class="keyword">def</span> <span class="function">label_base</span>
   <span class="instance-variable">@label_base</span>
@@ -4699,12 +4714,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-802
-803
-804</pre>
+854
+855
+856</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 802</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 854</span>
 
 <span class="keyword">def</span> <span class="function">members</span>
   <span class="instance-variable">@members</span>
@@ -4754,12 +4769,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-796
-797
-798</pre>
+848
+849
+850</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 796</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 848</span>
 
 <span class="keyword">def</span> <span class="function">name_base</span>
   <span class="instance-variable">@name_base</span>
@@ -4809,12 +4824,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-793
-794
-795</pre>
+845
+846
+847</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 793</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 845</span>
 
 <span class="keyword">def</span> <span class="function">thing</span>
   <span class="instance-variable">@thing</span>
@@ -4864,12 +4879,12 @@ Note the dimension must be properly capitalized.</p>
       <pre class="lines">
 
 
-771
-772
-773</pre>
+823
+824
+825</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 771</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/dsl/items/builder.rb', line 823</span>
 
 <span class="keyword">def</span> <span class="function">unit</span>
   <span class="instance-variable">@unit</span>
@@ -4885,7 +4900,7 @@ Note the dimension must be properly capitalized.</p>
 </div>
 
         <footer>
-  Generated on Tue Nov 24 23:25:31 2026 by
+  Generated on Sun Nov 29 01:41:45 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>
