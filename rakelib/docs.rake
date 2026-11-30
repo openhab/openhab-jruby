@@ -50,7 +50,7 @@ namespace :docs do
         "https://openhab.github.io/openhab-jruby/main",
         "file:USAGE.md"
       )
-      output = output.string.gsub("<!-- omit from toc -->", "")
+      output = output.string.gsub("<!-- omit from toc -->", "").gsub("(https://www.openhab.org/docs/", "(/docs/")
       output.prepend(readme_frontmatter)
       output_file.write(output)
     ensure
