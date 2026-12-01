@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "bundler-openhab-stub"
-  spec.version       = "1.0.1"
+  spec.version       = "1.0.2"
   spec.licenses      = ["EPL-2.0"]
   spec.authors       = ["Cody Cutrer"]
   spec.email         = ["cody@cutrer.us"]
