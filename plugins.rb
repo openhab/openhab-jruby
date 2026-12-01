@@ -12,7 +12,8 @@ Bundler::Plugin.add_hook(Bundler::Plugin::Events::GEM_BEFORE_EVAL) do |gemfile, 
   # find a local openHAB installation
   if !version && (userdata = ENV["OPENHAB_USERDATA"]) &&
      File.exist?(version_file = File.join(userdata, "etc/version.properties"))
-    version = File.read(version_file).strip[/^openhab-core\s*:\s*(\S+)$/, 1]&.tr("-", ".")
+    version = File.read(version_file).strip[/^openhab-core\s*:\s*(\S+)$/, 1]
+    version = version&.delete_suffix("-SNAPSHOT")&.tr("-", ".")
   end
   next unless version
 
