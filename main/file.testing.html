@@ -3848,7 +3848,7 @@ use the same version of JRuby that openHAB is using internally.</p>
 <li>Either create an empty directory, or use <code>$OPENHAB_CONF</code> itself (the former
 is untested)</li>
 <li>Create a <code>Gemfile</code>, with the following contents (you can configure your actual
-openHAB Gemfile to point here, ensure both environments stay in sync):</li>
+openHAB Gemfile to point here to ensure both environments stay in sync):</li>
 </ul>
 <pre class="code ruby"><code class="ruby">source <span class="string"><span class="delimiter">&quot;</span><span class="content">https://rubygems.org</span><span class="delimiter">&quot;</span></span>
 
@@ -3911,6 +3911,45 @@ require <span class="string"><span class="delimiter">&quot;</span><span class="c
 <ul>
 <li>Run your specs: <code>bundle exec rspec</code></li>
 </ul>
+<h3 id="reusing-a-background-runtime-with-thermos">Reusing a background runtime with Thermos<a href="#reusing-a-background-runtime-with-thermos" aria-label="Link to heading 'Reusing a background runtime with Thermos'" data-heading-content="Reusing a background runtime with Thermos" class="header-anchor">#</a></h3>
+<p>Thermos is a preloader based on Spring, and might be familiar if you have
+used Rails before.</p>
+<p>To keep openHAB running between spec runs, install a project launcher and enable
+your RSpec binstub:</p>
+<pre class="code shell"><code class="shell">bundle exec thermos binstub rspec
+</code></pre>
+<p>This creates <code>bin/thermos</code> and adds its loader to <code>bin/rspec</code>.</p>
+<p>Then run <code>bin/rspec</code> with your usual RSpec arguments. The first invocation starts
+an openHAB server in the background. Subsequent invocations reuse that runtime.</p>
+<p>Each RSpec invocation creates a fresh engine inside the shared openHAB instance,
+installs the test helpers, and loads autorequires, transformations, rules, and
+specs in that engine. Spec runs execute sequentially against the shared
+openHAB instance; Ruby globals and loaded files belong to the individual engine,
+but changes to the openHAB environment may persist, so make sure to clean up after
+yourself in user written specs.</p>
+<pre class="code shell"><code class="shell">bin/thermos server --background
+bin/thermos status
+bin/thermos version
+bin/thermos stop
+DISABLE_THERMOS=1 bin/rspec
+</code></pre>
+<p>Clients can use CRuby for convenience and faster startup. When starting a server from CRuby,
+Thermos locates the JRuby embedded in the jrubyscripting addon and launches it
+using <code>$JAVA_HOME/bin/java</code> (or <code>java</code> on <code>$PATH</code>). If no addon
+is found, start the server with an installed JRuby instead. The embedded launcher
+clears CRuby gem paths and startup options. It reads <code>gem_home</code> from the addon’s persisted
+settings in <code>$OPENHAB_USERDATA/config/org/openhab/automation/jrubyscripting.config</code>
+and <code>$OPENHAB_CONF/services/*.cfg</code> expanding the addon’s Ruby version placeholders.
+When unset, the addon default is <code>$OPENHAB_CONF/automation/ruby/.gem/&lt;JRuby version&gt;</code>.
+An explicitly empty setting leaves JRuby’s default gem paths in use.</p>
+<p><code>thermos server</code> starts the server in the foreground; add <code>--background</code>
+to start it without running a command.</p>
+<p>Stop the server before rebuilding or refreshing the test instance, and restart
+it after changing boot configuration, the Gemfile, or helper library code.
+You can also run specs directly with <code>bundle exec thermos rspec</code>.
+Use <code>thermos binstub --remove --all</code> to remove the generated loaders.
+The normal spec runner remains available through <code>bundle exec rspec</code> or by setting
+<code>DISABLE_THERMOS=1</code>.</p>
 <h3 id="maintaining-the-test-instance">Maintaining the test instance<a href="#maintaining-the-test-instance" aria-label="Link to heading 'Maintaining the test instance'" data-heading-content="Maintaining the test instance" class="header-anchor">#</a></h3>
 <p>The test harness reuses a <code>.karaf</code> directory in your project directory. To update
 its copy of your openHAB installation add a <code>Rakefile</code>:</p>
@@ -4055,6 +4094,13 @@ Then they can be accessed as a method on <span class='object_link'><a href="Open
 <span class="constant">OpenHAB</span>::<span class="constant">Transform</span>::<span class="constant">Ruby</span>.compass(<span class="string"><span class="delimiter">&quot;</span><span class="content">59 °</span><span class="delimiter">&quot;</span></span>)
 </code></pre>
 <p>They're loaded into a sub-JRuby engine, just like they run in openHAB.</p>
+<h2 id="standalone-specs">Standalone specs<a href="#standalone-specs" aria-label="Link to heading 'Standalone specs'" data-heading-content="Standalone specs" class="header-anchor">#</a></h2>
+<p>The library's client and transport specs can run under CRuby or JRuby without
+starting openHAB:</p>
+<pre class="code shell"><code class="shell">bin/rake spec:standalone
+</code></pre>
+<p>This task skips the repository's <code>.rspec</code> auto-requires. CI runs it under CRuby
+in the Thermos matrix jobs.</p>
 <h2 id="irb">IRB<a href="#irb" aria-label="Link to heading 'IRB'" data-heading-content="IRB" class="header-anchor">#</a></h2>
 <p>If you would like to use a REPL sandbox to play with your items,
 create bin/console with the following contents, and then run it:</p>
@@ -4080,10 +4126,12 @@ require <span class="string"><span class="delimiter">&quot;</span><span class="c
 
 <span class="constant">IRB</span>.start(<span class="predefined-constant">__FILE__</span>)
 </code></pre>
+<p>You can also use Thermos to speed up launching IRB by running
+<code>bin/thermos binstub --all</code> once after creating <code>bin/console</code>.</p>
 </div></div>
 
         <footer>
-  Generated on Tue Dec  1 18:59:53 2026 by
+  Generated on Thu Dec  3 17:34:09 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>

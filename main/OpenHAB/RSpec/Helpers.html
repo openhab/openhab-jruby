@@ -4295,10 +4295,6 @@ explicitly.</p>
       <pre class="lines">
 
 
-209
-210
-211
-212
 213
 214
 215
@@ -4311,10 +4307,14 @@ explicitly.</p>
 222
 223
 224
-225</pre>
+225
+226
+227
+228
+229</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 209</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 213</span>
 
 <span class="keyword">def</span> <span class="function">autorequires</span>
   <span class="predefined-constant">ENV</span>[<span class="string"><span class="delimiter">&quot;</span><span class="content">RUBYLIB</span><span class="delimiter">&quot;</span></span>] ||= <span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span>
@@ -4365,12 +4365,12 @@ explicitly.</p>
       <pre class="lines">
 
 
-79
-80
-81</pre>
+83
+84
+85</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 79</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 83</span>
 
 <span class="keyword">def</span> <span class="function">autoupdate_all_items</span>
   <span class="comment"># no-op</span>
@@ -4406,18 +4406,18 @@ Recurring rule triggers fire once per call, skipping missed occurrences.</p>
       <pre class="lines">
 
 
-118
-119
-120
-121
 122
 123
 124
 125
-126</pre>
+126
+127
+128
+129
+130</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 118</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 122</span>
 
 <span class="keyword">def</span> <span class="function">execute_timers</span>
   raise <span class="string"><span class="delimiter">&quot;</span><span class="content">Cannot execute timers when timers aren't mocked</span><span class="delimiter">&quot;</span></span> <span class="keyword">unless</span> <span class="predefined-constant">self</span>.class.mock_timers?
@@ -4463,10 +4463,6 @@ immediately.</p>
       <pre class="lines">
 
 
-94
-95
-96
-97
 98
 99
 100
@@ -4479,10 +4475,14 @@ immediately.</p>
 107
 108
 109
-110</pre>
+110
+111
+112
+113
+114</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 98</span>
 
 <span class="keyword">def</span> <span class="function">initialize_missing_thing_types</span>
   thing_manager = <span class="constant">OpenHAB</span>::<span class="constant">OSGi</span>.service(<span class="string"><span class="delimiter">&quot;</span><span class="content">org.openhab.core.thing.ThingManager</span><span class="delimiter">&quot;</span></span>)
@@ -4585,43 +4585,43 @@ The addon's bundle id is used as the identifier.</p>
       <pre class="lines">
 
 
-447
-448
-449
-450
-451
-452
-453
-454
-455
-456
-457
-458
-459
-460
-461
-462
-463
-464
-465
-466
-467
-468
-469
-470
-471
-472
-473
-474
-475
-476
-477
-478
-479
-480</pre>
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 447</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 492</span>
 
 <span class="keyword">def</span> <span class="function">install_addon</span>(addon_id, <span class="key">wait</span>: <span class="predefined-constant">true</span>, <span class="key">ready_markers</span>: <span class="predefined-constant">nil</span>)
   service_filter = <span class="string"><span class="delimiter">&quot;</span><span class="content">(component.name=org.openhab.core.karafaddons)</span><span class="delimiter">&quot;</span></span>
@@ -4695,10 +4695,6 @@ The addon's bundle id is used as the identifier.</p>
       <pre class="lines">
 
 
-235
-236
-237
-238
 239
 240
 241
@@ -4770,24 +4766,17 @@ The addon's bundle id is used as the identifier.</p>
 307
 308
 309
-310
-311
-312
-313
-314
-315
-316
-317
-318
-319</pre>
+310</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 235</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 239</span>
 
 <span class="keyword">def</span> <span class="function">launch_karaf</span>(<span class="key">include_bindings</span>: <span class="predefined-constant">true</span>,
                  <span class="key">include_jsondb</span>: <span class="predefined-constant">true</span>,
                  <span class="key">private_confdir</span>: <span class="predefined-constant">false</span>,
                  <span class="key">use_root_instance</span>: <span class="predefined-constant">false</span>)
+  <span class="keyword">return</span> attach_runtime <span class="keyword">if</span> <span class="keyword">defined?</span>(<span class="constant">OpenHAB</span>::<span class="constant">Thermos</span>.context) &amp;&amp; <span class="constant">OpenHAB</span>::<span class="constant">Thermos</span>.context
+
   karaf = <span class="constant">Karaf</span>.new(<span class="string"><span class="delimiter">&quot;</span><span class="inline"><span class="inline-delimiter">#{</span><span class="constant">Dir</span>.pwd<span class="inline-delimiter">}</span></span><span class="content">/.karaf</span><span class="delimiter">&quot;</span></span>)
   karaf.include_bindings = include_bindings
   karaf.include_jsondb = include_jsondb
@@ -4814,22 +4803,7 @@ The addon's bundle id is used as the identifier.</p>
 
   raise <span class="string"><span class="delimiter">&quot;</span><span class="content">$ir was not populated by the default script scope before loading openhab/dsl</span><span class="delimiter">&quot;</span></span> <span class="keyword">unless</span> ir
 
-  require <span class="string"><span class="delimiter">&quot;</span><span class="content">openhab/dsl</span><span class="delimiter">&quot;</span></span>
-
-  require_relative <span class="string"><span class="delimiter">&quot;</span><span class="content">mocks/persistence_service</span><span class="delimiter">&quot;</span></span>
-  require_relative <span class="string"><span class="delimiter">&quot;</span><span class="content">mocks/timer</span><span class="delimiter">&quot;</span></span>
-
-  <span class="comment"># override several DSL methods</span>
-  require_relative <span class="string"><span class="delimiter">&quot;</span><span class="content">openhab/core/items/proxy</span><span class="delimiter">&quot;</span></span>
-  require_relative <span class="string"><span class="delimiter">&quot;</span><span class="content">openhab/core/things/proxy</span><span class="delimiter">&quot;</span></span>
-  require_relative <span class="string"><span class="delimiter">&quot;</span><span class="content">openhab/core/actions</span><span class="delimiter">&quot;</span></span>
-
-  ps = <span class="constant">Mocks</span>::<span class="constant">PersistenceService</span>.instance
-  persistence_bundle = org.osgi.framework.FrameworkUtil
-                          .get_bundle(org.openhab.core.persistence.PersistenceService.java_class)
-  persistence_bundle.bundle_context.register_service(org.openhab.core.persistence.PersistenceService.java_class,
-                                                     ps,
-                                                     <span class="predefined-constant">nil</span>)
+  prepare_runtime
 
   rs = <span class="constant">OSGi</span>.service(<span class="string"><span class="delimiter">&quot;</span><span class="content">org.openhab.core.service.ReadyService</span><span class="delimiter">&quot;</span></span>)
 
@@ -4967,22 +4941,22 @@ Explicit loading ignores <code>openhab_automation_exclude_paths</code>.</p>
       <pre class="lines">
 
 
-397
-398
-399
-400
-401
-402
-403
-404
-405
-406
-407
-408
-409</pre>
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 397</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 442</span>
 
 <span class="keyword">def</span> <span class="function">load_rule</span>(path)
   path = path.to_s
@@ -5028,41 +5002,41 @@ Explicit loading ignores <code>openhab_automation_exclude_paths</code>.</p>
       <pre class="lines">
 
 
-354
-355
-356
-357
-358
-359
-360
-361
-362
-363
-364
-365
-366
-367
-368
-369
-370
-371
-372
-373
-374
-375
-376
-377
-378
-379
-380
-381
-382
-383
-384
-385</pre>
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 354</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 399</span>
 
 <span class="keyword">def</span> <span class="function">load_rules</span>
   automation_paths = Array(::<span class="constant">RSpec</span>.configuration.openhab_automation_search_paths)
@@ -5130,24 +5104,24 @@ recognized.</p>
       <pre class="lines">
 
 
-422
-423
-424
-425
-426
-427
-428
-429
-430
-431
-432
-433
-434
-435
-436</pre>
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 422</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 467</span>
 
 <span class="keyword">def</span> <span class="function">load_transforms</span>
   transform_path = <span class="string"><span class="delimiter">&quot;</span><span class="inline"><span class="inline-delimiter">#{</span>org.openhab.core.OpenHAB.config_folder<span class="inline-delimiter">}</span></span><span class="content">/transform</span><span class="delimiter">&quot;</span></span>
@@ -5211,12 +5185,12 @@ recognized.</p>
       <pre class="lines">
 
 
-483
-484
-485</pre>
+528
+529
+530</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 483</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 528</span>
 
 <span class="keyword">def</span> <span class="function">log_file</span>
   <span class="string"><span class="delimiter">&quot;</span><span class="inline"><span class="inline-delimiter">#{</span>java.lang.System.get_property(<span class="string"><span class="delimiter">&quot;</span><span class="content">openhab.logdir</span><span class="delimiter">&quot;</span></span>, <span class="predefined-constant">nil</span>)<span class="inline-delimiter">}</span></span><span class="content">/openhab.log</span><span class="delimiter">&quot;</span></span>
@@ -5279,28 +5253,28 @@ recognized.</p>
       <pre class="lines">
 
 
-496
-497
-498
-499
-500
-501
-502
-503
-504
-505
-506
-507
-508
-509
-510
-511
-512
-513
-514</pre>
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 496</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 541</span>
 
 <span class="keyword">def</span> <span class="function">spec_log_lines</span>
   lines = []
@@ -5368,12 +5342,12 @@ recognized.</p>
       <pre class="lines">
 
 
-150
-151
-152</pre>
+154
+155
+156</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 150</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 154</span>
 
 <span class="keyword">def</span> <span class="function">suspend_rules</span>(&amp;)
   <span class="constant">SuspendRules</span>.suspend_rules(&amp;)
@@ -5410,17 +5384,17 @@ will just sleep for <code>duration</code></p>
       <pre class="lines">
 
 
-136
-137
-138
-139
 140
 141
 142
-143</pre>
+143
+144
+145
+146
+147</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 136</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 140</span>
 
 <span class="keyword">def</span> <span class="function">time_travel_and_execute_timers</span>(duration)
   <span class="keyword">if</span> <span class="predefined-constant">self</span>.class.mock_timers?
@@ -5496,15 +5470,15 @@ will just sleep for <code>duration</code></p>
       <pre class="lines">
 
 
-181
-182
-183
-184
 185
-186</pre>
+186
+187
+188
+189
+190</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 181</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 185</span>
 
 <span class="keyword">def</span> <span class="function">trigger_channel</span>(channel, event = <span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span>)
   channel = org.openhab.core.thing.ChannelUID.new(channel) <span class="keyword">if</span> channel.is_a?(<span class="constant">String</span>)
@@ -5570,12 +5544,12 @@ The event supplies its own type, topic, payload, and source.</p>
       <pre class="lines">
 
 
-198
-199
-200</pre>
+202
+203
+204</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 198</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 202</span>
 
 <span class="keyword">def</span> <span class="function">trigger_event</span>(event)
   <span class="constant">Core</span>::<span class="constant">Events</span>.publisher.post(event)
@@ -5644,10 +5618,6 @@ The event supplies its own type, topic, payload, and source.</p>
       <pre class="lines">
 
 
-160
-161
-162
-163
 164
 165
 166
@@ -5656,10 +5626,14 @@ The event supplies its own type, topic, payload, and source.</p>
 169
 170
 171
-172</pre>
+172
+173
+174
+175
+176</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 160</span>
+      <pre class="code"><span class="info file"># File 'lib/openhab/rspec/helpers.rb', line 164</span>
 
 <span class="keyword">def</span> <span class="function">wait</span>(how_long = <span class="integer">2</span>.seconds)
   start = <span class="constant">Process</span>.clock_gettime(<span class="constant">Process</span>::<span class="constant">CLOCK_MONOTONIC</span>)
@@ -5684,7 +5658,7 @@ The event supplies its own type, topic, payload, and source.</p>
 </div>
 
         <footer>
-  Generated on Tue Dec  1 18:59:54 2026 by
+  Generated on Thu Dec  3 17:34:10 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>
