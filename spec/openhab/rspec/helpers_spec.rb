@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "tmpdir"
-
 # rubocop:disable-next RSpec/NamedSubject -- I need to use the implicit subject
 RSpec.describe OpenHAB::RSpec::Helpers do
   around do |example|
@@ -156,24 +154,23 @@ RSpec.describe OpenHAB::RSpec::Helpers do
         switch_item "Target593"
       end
 
-      Dir.mktmpdir do |directory|
-        File.write("#{directory}/mirror.rb", <<~RUBY)
-          ensure_states!
-          rule "mirror593" do
-            updated Source593
-            run { Target593.command(ON) if Thread.current[:openhab_ensure_states] }
-          end
-        RUBY
-        allow(RSpec.configuration).to receive(:openhab_automation_search_paths).and_return([directory])
-
-        OpenHAB::DSL::ThreadLocal.thread_local(openhab_ensure_states: false) do
-          subject.load_rules
-          Source593.update(1)
-          expect(Target593).to be_on
-          Target593.update(OFF)
-          Source593.update(1)
-          expect(Target593).to be_on
+      allow(RSpec.configuration).to receive(:openhab_automation_search_paths).and_return(["automation"])
+      allow(Dir).to receive(:[]).with("automation/**/*.rb").and_return(["automation/mirror.rb"])
+      allow(subject).to receive(:load).with("automation/mirror.rb") do
+        ensure_states!
+        rule "mirror593" do
+          updated Source593
+          run { Target593.command(ON) if Thread.current[:openhab_ensure_states] }
         end
+      end
+
+      OpenHAB::DSL::ThreadLocal.thread_local(openhab_ensure_states: false) do
+        subject.load_rules
+        Source593.update(1)
+        expect(Target593).to be_on
+        Target593.update(OFF)
+        Source593.update(1)
+        expect(Target593).to be_on
       end
     end
 
