@@ -109,7 +109,7 @@ Each RSpec invocation creates a fresh engine inside the shared openHAB instance,
 installs the test helpers, and loads autorequires, transformations, rules, and
 specs in that engine. Spec runs execute sequentially against the shared
 openHAB instance; Ruby globals and loaded files belong to the individual engine,
-but changes to the openHAB enviornment may persist, so make sure to clean up after
+but changes to the openHAB environment may persist, so make sure to clean up after
 yourself in user written specs.
 
 ```shell
@@ -120,7 +120,7 @@ bin/thermos stop
 DISABLE_THERMOS=1 bin/rspec
 ```
 
-Clients can use CRuby for convencience and faster startup. When starting a server from CRuby,
+Clients can use CRuby for convenience and faster startup. When starting a server from CRuby,
 Thermos locates the JRuby embedded in the jrubyscripting addon and launches it
 using `$JAVA_HOME/bin/java` (or `java` on `$PATH`). If no addon
 is found, start the server with an installed JRuby instead. The embedded launcher
