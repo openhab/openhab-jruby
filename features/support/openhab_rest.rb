@@ -1,59 +1,44 @@
 # frozen_string_literal: true
 
-require "httparty"
-require "persistent_httparty"
+require "httpx"
 require_relative "../../config/openhab_dev"
 
 #
 # Rest interface for openHAB
 #
-class Rest
-  include HTTParty
+module Rest
+  module_function
 
-  persistent_connection_adapter
-
-  format :json
-  base_uri "http://127.0.0.1:#{OpenHABDev.http_port}"
-  basic_auth "foo", "foo"
-
-  def self.rules
-    get("/rest/rules")
+  def rules
+    client.get("/rest/rules")
   end
 
-  def self.items
-    get("/rest/items")
+  def items
+    client.get("/rest/items").raise_for_status.json
   end
 
-  def self.set_item_state(name, state)
-    put "/rest/items/#{name}/state", headers: text, body: state
+  def set_item_state(name, state)
+    client.put("/rest/items/#{name}/state", headers: { "Content-Type" => "text/plain" }, body: state).raise_for_status
   end
 
-  def self.delete_item(name)
-    delete "/rest/items/#{name}"
+  def delete_item(name)
+    client.delete("/rest/items/#{name}").raise_for_status
   end
 
-  def self.delete_rule(uid)
-    delete "/rest/rules/#{uid}"
+  def delete_rule(uid)
+    client.delete("/rest/rules/#{uid}").raise_for_status
   end
 
-  def self.json
-    { "Content-Type" => "application/json" }
-  end
-
-  def self.text
-    { "Content-Type" => "text/plain" }
-  end
-
-  def self.add_item(item:)
-    body = item_body(item)
-    put("/rest/items/#{item.name}", headers: json, body: body.to_json)
+  def add_item(item:)
+    client.put("/rest/items/#{item.name}", json: { type: item.type, name: item.name }).raise_for_status
     set_item_state(item.name, "UNDEF")
   end
 
-  def self.item_body(item)
-    body = {}
-    body[:type] = item.type
-    body[:name] = item.name
-    body
+  def client
+    @client ||= HTTPX.plugin(:persistent)
+                     .plugin(:basic_auth)
+                     .basic_auth("foo", "foo")
+                     .with(origin: "http://127.0.0.1:#{OpenHABDev.http_port}")
   end
+  private_class_method :client
 end
