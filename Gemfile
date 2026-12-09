@@ -35,9 +35,8 @@ end
 group :test do
   gem "cucumber", "~> 12.0", require: false
   gem "cuke_linter", "~> 1.4", require: false
-  gem "httparty", "~> 0.20", require: false
+  gem "httpx", "~> 1.9", require: false
   gem "irb", "~> 1.15", require: false
-  gem "persistent_httparty", "~> 0.1", require: false
   gem "rspec", "~> 3.11", require: false
   gem "timecop", "~> 0.9", require: false
 end

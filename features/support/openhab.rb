@@ -98,14 +98,14 @@ end
 def delete_rules
   FileUtils.rm Dir.glob(File.join(rules_dir, "*.rb"))
   deleted = false
-  check_auth { Rest.rules }.each do |rule|
+  check_auth { Rest.rules }.json.each do |rule|
     uid = rule["uid"]
     Rest.delete_rule(uid)
     deleted = true
   end
   return unless deleted
 
-  wait_until(seconds: 10, msg: "Rules not empty") { Rest.rules.empty? }
+  wait_until(seconds: 10, msg: "Rules not empty") { Rest.rules.raise_for_status.json.empty? }
 end
 
 def delete_shared_libraries
@@ -129,15 +129,12 @@ def enable_basic_auth
   openhab_client("config:property-set -p org.openhab.restauth allowBasicAuth true")
 end
 
-def retry_if_unauthorized(response)
-  return response unless response.unauthorized?
-
-  puts "Unauthorized. Enabling basic auth and retrying..."
-  enable_basic_auth
-  yield
-end
-
-def check_auth(&)
-  yield.then { |response| retry_if_unauthorized(response, &) }
-       .tap { |response| raise "Error in response: #{response.inspect}" unless response.success? }
+def check_auth
+  response = yield
+  if response.is_a?(HTTPX::Response) && response.status == 401
+    puts "Unauthorized. Enabling basic auth and retrying..."
+    enable_basic_auth
+    response = yield
+  end
+  response.raise_for_status
 end
