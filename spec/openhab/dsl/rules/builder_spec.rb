@@ -1499,9 +1499,12 @@ RSpec.describe OpenHAB::DSL::Rules::Builder do
             run { triggered = true }
           end
 
-          MyDateTimeItem.update(2.hours.ago) # without an offset, this would not have triggered the rule
-          time_travel_and_execute_timers(4.seconds)
-          expect(triggered).to be true
+          # Keep the clock in the same second until the cron trigger has been registered.
+          Timecop.freeze do
+            MyDateTimeItem.update(2.hours.ago) # without an offset, this would not have triggered the rule
+            time_travel_and_execute_timers(4.seconds)
+            expect(triggered).to be true
+          end
         end
       end
     end
