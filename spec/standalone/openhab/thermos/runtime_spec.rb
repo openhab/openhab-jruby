@@ -5,6 +5,36 @@ require "tempfile"
 require_relative "../../../../lib/openhab/thermos/runtime"
 
 RSpec.describe OpenHAB::Thermos::Runtime do
+  it "retries an existing engine factory reference after the initial lookup fails" do
+    runtime = described_class.new(nil, {})
+    # The OSGi interfaces and add-on helpers are unavailable in the standalone CRuby suite.
+    # rubocop:disable RSpec/VerifiedDoubles
+    addon_helpers = double("add-on helpers")
+    stub_const("OpenHAB::RSpec", Module.new)
+    stub_const("OpenHAB::RSpec::Helpers", addon_helpers)
+    context = double("bundle context", create_filter: :filter)
+    stub_const("OpenHAB::OSGi", double("OSGi", bundle_context: context))
+    factory = Object.new
+    tracker = double("service tracker")
+    tracker_class = double("ServiceTracker class")
+    namespace = double("OSGi tracker namespace", ServiceTracker: tracker_class)
+    # rubocop:enable RSpec/VerifiedDoubles
+    allow(runtime).to receive(:org).and_return(double(osgi: double(util: double(tracker: namespace))))
+
+    expect(addon_helpers).to receive(:install_addon).with("automation-jrubyscripting", wait: false).once
+    expect(tracker_class).to receive(:new).with(context, :filter, nil).and_return(tracker)
+    expect(tracker).to receive(:open).ordered
+    expect(tracker).to receive(:wait_for_service).with(250).ordered.and_return(nil)
+    expect(tracker).to receive(:close).ordered
+    expect(tracker).to receive(:open).ordered
+    expect(tracker).to receive(:wait_for_service).with(250).ordered.and_return(factory)
+
+    runtime.prepare_engine_factory
+    runtime.prepare_engine_factory
+  ensure
+    runtime&.instance_variable_get(:@interrupt)&.each(&:close)
+  end
+
   it "preloads once, serves multiple commands in the same process, and survives command errors" do
     log = Tempfile.new("runtime log")
     manager, connection = UNIXSocket.pair

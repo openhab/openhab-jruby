@@ -51,9 +51,19 @@ module OpenHAB
           "(service.pid=org.openhab.automation.jrubyscripting))"
         )
         @factory_tracker = org.osgi.util.tracker.ServiceTracker.new(OpenHAB::OSGi.bundle_context, filter, nil)
-        @factory_tracker.open
-        @factory = @factory_tracker.wait_for_service(Thermos.boot_timeout * 1000)
-        raise "JRuby Scripting engine factory is unavailable" unless @factory
+        deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Thermos.boot_timeout
+        loop do
+          remaining = deadline - Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          raise "JRuby Scripting engine factory is unavailable" unless remaining.positive?
+
+          @factory_tracker.open
+          @factory = @factory_tracker.wait_for_service([(remaining * 1000).ceil, 250].min)
+          return if @factory
+
+          # Felix can reject the first service lookup while the factory is activating.
+          # Reopen the tracker to retry existing references without waiting for another service event.
+          @factory_tracker.close
+        end
       end
 
       def run
