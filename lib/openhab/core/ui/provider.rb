@@ -15,7 +15,8 @@ module OpenHAB
             factory = OSGi.service("org.openhab.core.ui.components.UIComponentRegistryFactory")
             raise "MainUI component registry is unavailable" unless factory
 
-            factory.get_registry(namespace)
+            # The factory can create a registry on first lookup, so serialize lookups across script runtimes.
+            factory.synchronized { factory.get_registry(namespace) }
           end
         end
 

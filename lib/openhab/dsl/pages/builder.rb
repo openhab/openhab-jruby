@@ -22,14 +22,16 @@ module OpenHAB
         # @param component [String] Root component type; defaults to a layout page
         # @param tags [Array<String>] Root component tags
         # @param config [Hash] Configuration with exact MainUI key names
-        # @raise [ArgumentError] If another provider owns the UID, or updates are disabled
+        # @raise [ArgumentError] If `uid:` is supplied, another provider owns the UID, or updates are disabled
         # @yield Without an explicit block argument, the block is executed in the context of the
         #   {PageBuilder PageBuilder}. With an explicit block argument, or when an enclosing block supplies one, the
         #   block retains its surrounding `self`.
         # @yieldparam builder [PageBuilder] The page builder
         # @return [org.openhab.core.ui.components.RootUIComponent]
-        def page(uid, component: "oh-layout-page", tags: [], config: {}, **, &)
-          build_page(PageBuilder, uid, component, tags:, config:, **, &)
+        def page(uid, component: "oh-layout-page", tags: [], config: {}, **options, &)
+          raise ArgumentError, "Pass the page UID as a positional argument" if options.key?(:uid)
+
+          build_page(PageBuilder, uid, component, tags:, config:, **options, &)
         end
 
         private
@@ -39,19 +41,11 @@ module OpenHAB
           raise ArgumentError, "Page UID must not be empty" if uid.empty?
 
           provider = Core::Pages::Provider.instance
-          existing = Core::Pages::Provider.registry.get(uid)
-          raise ArgumentError, "Page #{uid} is owned by another provider" if existing && !provider.get(uid)
-          raise ArgumentError, "Page #{uid} already exists" if existing && !@update
+          provider.check_ownership(uid, update: @update)
 
           builder = builder_class.new(component, @builder_proxy, uid:, tags:, config:, **)
           builder.evaluate(&)
-          result = builder.build
-          if existing
-            provider.update(result)
-          else
-            provider.add(result)
-          end
-          result
+          provider.store(builder.build, update: @update)
         end
       end
 

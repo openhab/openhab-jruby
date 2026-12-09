@@ -21,6 +21,42 @@ RSpec.describe OpenHAB::Core::Pages::Registry do
     expect { pages.build(update: false) { layout_page "ruby_home" } }.to raise_error(ArgumentError, /already exists/)
   end
 
+  it "rejects attempts to override the positional page UID" do
+    expect do
+      pages.build { page "ruby_home", uid: "other_page" }
+    end.to raise_error(ArgumentError, /positional argument/)
+    expect(pages["ruby_home"]).to be_nil
+    expect(pages["other_page"]).to be_nil
+  end
+
+  it "rechecks ownership after evaluating the page block" do
+    registry = pages
+    foreign = org.openhab.core.ui.components.RootUIComponent.new("foreign_page", "oh-map-page")
+    OpenHAB::Core::Pages::Provider.new(thread_provider: false) do |other|
+      expect do
+        registry.build { |builder| builder.layout_page("foreign_page") { other.add(foreign) } }
+      end.to raise_error(ArgumentError, /another provider/)
+      expect(registry["foreign_page"]).to eq foreign
+      expect(OpenHAB::Core::Pages::Provider.instance.get("foreign_page")).to be_nil
+    end
+  end
+
+  it "discards the local page when another provider wins during registration" do
+    provider = OpenHAB::Core::Pages::Provider.instance
+    registry = pages
+    foreign = org.openhab.core.ui.components.RootUIComponent.new("foreign_page", "oh-map-page")
+    OpenHAB::Core::Pages::Provider.new(thread_provider: false) do |other|
+      allow(provider).to receive(:add).and_wrap_original do |add, page|
+        other.add(foreign)
+        add.call(page)
+      end
+
+      expect { registry.build { layout_page "foreign_page" } }.to raise_error(ArgumentError, /registry rejected/)
+      expect(registry["foreign_page"]).to eq foreign
+      expect(provider.get("foreign_page")).to be_nil
+    end
+  end
+
   it "leaves pages owned by other providers untouched" do
     provider_class = OpenHAB::Core::Pages::Provider
     provider_class.new(thread_provider: false) do |other|
