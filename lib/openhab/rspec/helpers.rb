@@ -260,12 +260,14 @@ module OpenHAB
         end
 
         deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 30
-        until (ir = $se.get("ir"))
+        until (ir = $se&.get("ir"))
           break if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
 
-          java.lang.Thread.sleep(100) unless ir
+          karaf.send(:set_jruby_script_presets) unless $se
+          java.lang.Thread.sleep(100)
         end
 
+        raise "ScriptExtensionManager was not available before loading openhab/dsl" unless $se
         raise "$ir was not populated by the default script scope before loading openhab/dsl" unless ir
 
         prepare_runtime

@@ -659,10 +659,13 @@ module OpenHAB
       # import global variables and constants that the DSL expects,
       # since we're going to be running it in this same VM
       def set_jruby_script_presets
-        wait_for_service("org.openhab.core.automation.module.script.internal.ScriptExtensionManager") do |sem|
-          # since we're not created by the ScriptEngineManager, this never gets set; manually set it
-          $se = $scriptExtension = ScriptExtensionManagerWrapper.new(sem)
-        end
+        return unless defined?(OSGi)
+
+        sem = OSGi.service("org.openhab.core.automation.module.script.internal.ScriptExtensionManager")
+        return unless sem
+
+        # Since we're not created by the ScriptEngineManager, set the globals ourselves.
+        $se = $scriptExtension = ScriptExtensionManagerWrapper.new(sem)
       end
 
       # instance isn't part of the boot jars, but we need access to it
