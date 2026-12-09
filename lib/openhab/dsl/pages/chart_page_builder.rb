@@ -8,6 +8,98 @@ module OpenHAB
       # @see https://www.openhab.org/docs/ui/components/
       #
       class ChartPageBuilder < PageBuilder
+        COMPONENT_SLOTS = {
+          "oh-chart-grid" => "grid",
+          "oh-category-axis" => "xAxis",
+          "oh-time-axis" => "xAxis",
+          "oh-value-axis" => "yAxis",
+          "oh-calendar-axis" => "calendar",
+          "oh-data-series" => "series",
+          "oh-time-series" => "series",
+          "oh-state-series" => "series",
+          "oh-aggregate-series" => "series",
+          "oh-calendar-series" => "series",
+          "oh-chart-tooltip" => "tooltip",
+          "oh-chart-visualmap" => "visualMap",
+          "oh-chart-datazoom" => "dataZoom",
+          "oh-chart-legend" => "legend",
+          "oh-chart-title" => "title",
+          "oh-chart-toolbox" => "toolbox"
+        }.freeze
+        private_constant :COMPONENT_SLOTS
+
+        # Add children to the chart's `series` slot.
+        # @see UI::ComponentBuilder#slot
+        def series(&)
+          slot("series", &)
+        end
+
+        # Add children to the chart's `xAxis` slot.
+        # @see UI::ComponentBuilder#slot
+        def x_axis(&)
+          slot("xAxis", &)
+        end
+
+        # Add children to the chart's `yAxis` slot.
+        # @see UI::ComponentBuilder#slot
+        def y_axis(&)
+          slot("yAxis", &)
+        end
+
+        # Add children to the chart's `singleAxis` slot.
+        # @see UI::ComponentBuilder#slot
+        def single_axis(&)
+          slot("singleAxis", &)
+        end
+
+        # Add children to the chart's `grid` slot.
+        # @see UI::ComponentBuilder#slot
+        def grid(&)
+          slot("grid", &)
+        end
+
+        # Add children to the chart's `calendar` slot.
+        # @see UI::ComponentBuilder#slot
+        def calendar(&)
+          slot("calendar", &)
+        end
+
+        # Add children to the chart's `tooltip` slot.
+        # @see UI::ComponentBuilder#slot
+        def tooltip(&)
+          slot("tooltip", &)
+        end
+
+        # Add children to the chart's `visualMap` slot.
+        # @see UI::ComponentBuilder#slot
+        def visual_map(&)
+          slot("visualMap", &)
+        end
+
+        # Add children to the chart's `dataZoom` slot.
+        # @see UI::ComponentBuilder#slot
+        def data_zoom(&)
+          slot("dataZoom", &)
+        end
+
+        # Add children to the chart's `legend` slot.
+        # @see UI::ComponentBuilder#slot
+        def legend(&)
+          slot("legend", &)
+        end
+
+        # Add children to the chart's `title` slot.
+        # @see UI::ComponentBuilder#slot
+        def title(&)
+          slot("title", &)
+        end
+
+        # Add children to the chart's `toolbox` slot.
+        # @see UI::ComponentBuilder#slot
+        def toolbox(&)
+          slot("toolbox", &)
+        end
+
         # Add a `oh-chart-grid` component.
         #
         # @see https://www.openhab.org/docs/ui/components/oh-chart-grid.html
@@ -1132,6 +1224,15 @@ module OpenHAB
             }
           )
           helper_component("oh-chart-toolbox", config: configuration, &)
+        end
+
+        private
+
+        def helper_component(type, config:, &)
+          default_slot = COMPONENT_SLOTS[type]
+          return super if @explicit_slot || !default_slot
+
+          slot(default_slot) { super(type, config:, &) }
         end
       end
     end

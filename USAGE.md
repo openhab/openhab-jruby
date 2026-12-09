@@ -1579,18 +1579,23 @@ regardless of the component name or enclosing builder. Generic `page` likewise h
 page-specific helpers to obtain a specialized page builder. The DSL passes configuration through to MainUI; it does not
 validate every combination of children or options.
 
-Children go into the `default` slot. Use `slot` for other MainUI slots; names retain their exact spelling. For example,
-a chart uses separate slots for its axes and series:
+Children generally go into the `default` slot. Use `slot` for other MainUI slots, using their exact spelling.
+Chart component helpers select their slots automatically inside `chart_page` or `chart`. Time and category axes default
+to the X axis, and value axes default to the Y axis:
 
 ```ruby
 pages.build do
   chart_page "ruby_temperature", label: "Temperature", period: "D" do
-    slot("xAxis") { time_axis }
-    slot("yAxis") { value_axis }
-    slot("series") { time_series item: LivingRoomTemperature }
+    time_axis
+    value_axis
+    time_series item: LivingRoomTemperature
   end
 end
 ```
+
+Use chart slot helpers such as `y_axis { category_axis }` to override the default placement. The full set is
+`series`, `x_axis`, `y_axis`, `single_axis`, `grid`, `calendar`, `tooltip`, `visual_map`, `data_zoom`, `legend`,
+`title`, and `toolbox`.
 
 Inside a layout page, `masonry { ... }` automatically uses the `masonry` slot. An explicitly selected slot is preserved.
 Repeated calls to a slot append children.
@@ -1601,7 +1606,7 @@ the argument provides access to the current component builder:
 ```ruby
 pages.build do |b|
   b.chart_page "ruby_temperature", label: "Temperature" do
-    b.slot "series" do |series|
+    b.series do |series|
       series.time_series item: LivingRoomTemperature
     end
   end

@@ -126,6 +126,28 @@ RSpec.describe OpenHAB::DSL::Pages::Builder do
     expect(page.slots["series"].map { |c| c.config["item"] }).to eq %w[FutureTemperature FutureHumidity]
   end
 
+  it "routes chart helpers to their slots and respects an explicit slot" do
+    page = pages.build do
+      chart_page "ruby_chart" do
+        chart_grid
+        time_axis
+        value_axis
+        y_axis { category_axis }
+        time_series item: FutureTemperature
+        series { time_series item: FutureHumidity }
+        chart_visualmap
+        slot("default") { chart_title }
+      end
+    end
+
+    expect(page.slots["grid"].map(&:component)).to eq %w[oh-chart-grid]
+    expect(page.slots["xAxis"].map(&:component)).to eq %w[oh-time-axis]
+    expect(page.slots["yAxis"].map(&:component)).to eq %w[oh-value-axis oh-category-axis]
+    expect(page.slots["series"].map { |c| c.config["item"] }).to eq %w[FutureTemperature FutureHumidity]
+    expect(page.slots["visualMap"].map(&:component)).to eq %w[oh-chart-visualmap]
+    expect(page.slots["default"].map(&:component)).to eq %w[oh-chart-title]
+  end
+
   it "exposes specialized helpers only in the matching page context" do
     example = self
     pages.build do |b|
@@ -218,10 +240,10 @@ RSpec.describe OpenHAB::DSL::Pages::Builder do
   end
 
   it "ends specialized helper contexts at markers, chart elements, and tabs" do
-    [%i[map_page map_marker],
-     %i[plan_page plan_marker],
-     %i[chart_page value_axis],
-     %i[tabs_page tab]].each do |page_method, child_method|
+    [%i[map_page map_marker default],
+     %i[plan_page plan_marker default],
+     %i[chart_page value_axis yAxis],
+     %i[tabs_page tab default]].each do |page_method, child_method, slot_name|
       child = nil
       example = self
       page = pages.build do |b|
@@ -236,7 +258,7 @@ RSpec.describe OpenHAB::DSL::Pages::Builder do
       end
 
       expect(child).to be_instance_of(OpenHAB::DSL::UI::ComponentBuilder)
-      expect(page.slots["default"].first).to be_a(org.openhab.core.ui.components.UIComponent)
+      expect(page.slots[slot_name.to_s].first).to be_a(org.openhab.core.ui.components.UIComponent)
     end
   end
 
