@@ -186,7 +186,9 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
         write("#{root}/jsondb/secret.json")
         File.chmod(0o000, "#{root}/jsondb/secret.json")
 
-        expect { copy }.to output(%r{Not cloning #{Regexp.escape(root)}/jsondb/secret.json}).to_stderr
+        expect(instance_service).to receive(:warn)
+          .with("Not cloning #{root}/jsondb/secret.json: the user running the specs can't read it")
+        copy
 
         expect(clone_files).to eq %w[jsondb/readable.json]
       end
@@ -196,7 +198,9 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
         write("#{root}/private/file")
         File.chmod(0o000, "#{root}/private")
 
-        expect { copy }.to output(%r{Not cloning #{Regexp.escape(root)}/private}).to_stderr
+        expect(instance_service).to receive(:warn)
+          .with("Not cloning #{root}/private: the user running the specs can't read it")
+        copy
 
         expect(clone_files).to eq %w[jsondb/readable.json]
       end
@@ -205,7 +209,8 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
         write("#{root}/tmp/file")
         File.chmod(0o000, "#{root}/tmp")
 
-        expect { copy }.not_to output.to_stderr
+        expect(instance_service).not_to receive(:warn)
+        copy
 
         expect(File.directory?("#{clone_path}/tmp")).to be true
       end
@@ -239,7 +244,8 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
         raise Errno::ENOENT, from
       end
 
-      expect { copy }.to output(%r{Not cloning #{Regexp.escape(root)}/gone.json}).to_stderr
+      expect(instance_service).to receive(:warn).with(start_with("Not cloning #{root}/gone.json:"))
+      copy
 
       expect(clone_files).to eq %w[uuid]
     end
@@ -255,7 +261,8 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
         raise Errno::ENOENT, from
       end
 
-      expect { copy }.to output(/Not cloning/).to_stderr
+      expect(instance_service).to receive(:warn).with(start_with("Not cloning #{root}/broken.json:"))
+      copy
 
       expect(clone_files).to eq %w[uuid]
     end
@@ -278,7 +285,8 @@ RSpec.describe OpenHAB::RSpec::InstanceService do
       write("#{root}/uuid")
       File.mkfifo("#{root}/pipe")
 
-      expect { copy }.to output(%r{Not cloning #{Regexp.escape(root)}/pipe}).to_stderr
+      expect(instance_service).to receive(:warn).with("Not cloning #{root}/pipe: it is neither a file nor a directory")
+      copy
 
       expect(clone_files).to eq %w[uuid]
     end

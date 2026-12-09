@@ -131,17 +131,17 @@ RSpec.describe OpenHAB::Thermos::Client do
     end
 
     it "explains how to start a missing server when no addon is available" do
-      expect do
-        expect { described_class.run(["rspec"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
-      end.to output(/retry with JRuby; once the server is running, you can switch to CRuby/).to_stderr
+      expect(described_class).to receive(:warn)
+        .with(/retry with JRuby; once the server is running, you can switch to CRuby/)
+      expect { described_class.run(["rspec"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
       expect(OpenHAB::Thermos::Env.new.pid).to be_nil
     end
 
     it "reports a missing addon when a stale socket is left behind" do
       UNIXServer.new(OpenHAB::Thermos::Env.new.socket_name).close
-      expect do
-        expect { described_class.run(["console"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
-      end.to output(/retry with JRuby; once the server is running, you can switch to CRuby/).to_stderr
+      expect(described_class).to receive(:warn)
+        .with(/retry with JRuby; once the server is running, you can switch to CRuby/)
+      expect { described_class.run(["console"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
     end
 
     it "executes a foreground server with the embedded launcher" do
@@ -153,9 +153,8 @@ RSpec.describe OpenHAB::Thermos::Client do
     end
 
     it "reports a missing addon before launching a foreground server" do
-      expect do
-        expect { described_class.run(["server"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
-      end.to output(/Cannot find the jrubyscripting addon/).to_stderr
+      expect(described_class).to receive(:warn).with(/Cannot find the jrubyscripting addon/)
+      expect { described_class.run(["server"]) }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq 1 }
     end
   end
 end
