@@ -26,7 +26,11 @@ module Rest
   end
 
   def delete_rule(uid)
-    client.delete("/rest/rules/#{uid}").raise_for_status
+    response = client.delete("/rest/rules/#{uid}")
+    # openHAB can unload a file-backed rule before the cleanup request reaches it.
+    return response if response.is_a?(HTTPX::Response) && response.status == 404
+
+    response.raise_for_status
   end
 
   def add_item(item:)
