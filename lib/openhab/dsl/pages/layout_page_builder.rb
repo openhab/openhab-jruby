@@ -37,6 +37,16 @@ module OpenHAB
           helper_component("oh-block", config: configuration, &)
         end
 
+        # Add canvas layers to the layout page's `canvas` slot.
+        #
+        # @see UI::ComponentBuilder#slot
+        # @see https://www.openhab.org/docs/ui/components/oh-layout-page.html#slots
+        # @yieldparam builder [LayoutPageBuilder] The component builder
+        # @return [Object] The result of the block
+        def canvas(&)
+          slot("canvas", &)
+        end
+
         # Add a `oh-canvas-item` component.
         #
         # @see https://www.openhab.org/docs/ui/components/oh-canvas-item.html
@@ -189,6 +199,16 @@ module OpenHAB
             }
           )
           helper_component("oh-canvas-layout", config: configuration, &)
+        end
+
+        # Add grid items to the layout page's `grid` slot.
+        #
+        # @see UI::ComponentBuilder#slot
+        # @see https://www.openhab.org/docs/ui/components/oh-layout-page.html#slots
+        # @yieldparam builder [LayoutPageBuilder] The component builder
+        # @return [Object] The result of the block
+        def grid(&)
+          slot("grid", &)
         end
 
         # Add a `oh-grid-col` component.
