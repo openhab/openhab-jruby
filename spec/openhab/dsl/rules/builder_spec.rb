@@ -1593,9 +1593,12 @@ RSpec.describe OpenHAB::DSL::Rules::Builder do
             triggered = false
             every(:day, at: MyDateTimeItem, offset:) { triggered = true }
 
-            MyDateTimeItem.update(2.hours.ago) # without an offset, this would not have triggered the rule
-            time_travel_and_execute_timers(4.seconds)
-            expect(triggered).to be true
+            # Keep the clock in the same second until the trigger has been scheduled.
+            Timecop.freeze do
+              MyDateTimeItem.update(2.hours.ago) # without an offset, this would not have triggered the rule
+              time_travel_and_execute_timers(4.seconds)
+              expect(triggered).to be true
+            end
           end
         end
       end
