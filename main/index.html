@@ -2470,6 +2470,53 @@
   </li>
 
   
+  <li class="collapsed">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-2" href="OpenHAB/Core/Widgets.html" title="OpenHAB::Core::Widgets (module)">Widgets</a></span>
+      
+      
+        <a class="arrow toggle right"></a>
+      
+    </span>
+    
+    
+      
+      <ul>
+        
+        
+  
+  <li class="">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-3" href="OpenHAB/Core/Widgets/Provider.html" title="OpenHAB::Core::Widgets::Provider (class)">Provider</a></span>
+      
+        &lt; Provider
+      
+      
+    </span>
+    
+    
+  </li>
+
+  
+  <li class="">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-3" href="OpenHAB/Core/Widgets/Registry.html" title="OpenHAB::Core::Widgets::Registry (class)">Registry</a></span>
+      
+        &lt; Object
+      
+      
+    </span>
+    
+    
+  </li>
+
+
+        
+      </ul>
+    
+  </li>
+
+  
   
   
   
@@ -3717,6 +3764,67 @@
   
   
   
+  <li class="collapsed">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-2" href="OpenHAB/DSL/Widgets.html" title="OpenHAB::DSL::Widgets (module)">Widgets</a></span>
+      
+      
+        <a class="arrow toggle right"></a>
+      
+    </span>
+    
+    
+      
+      <ul>
+        
+        
+  
+  <li class="">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-3" href="OpenHAB/DSL/Widgets/Builder.html" title="OpenHAB::DSL::Widgets::Builder (class)">Builder</a></span>
+      
+        &lt; BlockEvaluator
+      
+      
+    </span>
+    
+    
+  </li>
+
+  
+  <li class="">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-3" href="OpenHAB/DSL/Widgets/PropertiesBuilder.html" title="OpenHAB::DSL::Widgets::PropertiesBuilder (class)">PropertiesBuilder</a></span>
+      
+        &lt; Builder
+      
+      
+    </span>
+    
+    
+  </li>
+
+  
+  <li class="">
+    <span class="sidebar-link">
+      <span class='object_link'><a class="sidebar-link sidebar-link-depth-3" href="OpenHAB/DSL/Widgets/WidgetBuilder.html" title="OpenHAB::DSL::Widgets::WidgetBuilder (class)">WidgetBuilder</a></span>
+      
+        &lt; ComponentBuilder
+      
+      
+    </span>
+    
+    
+  </li>
+
+
+        
+      </ul>
+    
+  </li>
+
+  
+  
   
   
   
@@ -4219,6 +4327,7 @@ This library offers a streamlined syntax for writing file-based and UI-based rul
 <li><a href="#profile">Profile</a></li>
 <li><a href="#sitemaps">Sitemaps</a></li>
 <li><a href="#mainui-pages">MainUI Pages</a></li>
+<li><a href="#mainui-widgets">MainUI Widgets</a></li>
 </ul>
 </li>
 <li><a href="#file-based-rules">File Based Rules</a>
@@ -5462,12 +5571,12 @@ and their keys. Unknown keys in a group raise <code>ArgumentError</code>.</p>
 <p>Generic <code>component</code> / <code>c</code> keyword configuration uses Ruby snake_case: <code>action_item</code> becomes MainUI's <code>actionItem</code>. Item
 references become item names, including references to items not yet created. MainUI expression strings are preserved.
 Nested hashes and explicit <code>config:</code> keys retain their spelling. Use
-<span class='object_link'><a href="OpenHAB/DSL/UI/ComponentBuilder.html#component-instance_method" title="OpenHAB::DSL::UI::ComponentBuilder#component (method)">component</a></span>, or its alias <code>c</code>, for custom widgets, Framework7 components,
-or other component names:</p>
+<span class='object_link'><a href="OpenHAB/DSL/UI/ComponentBuilder.html#component-instance_method" title="OpenHAB::DSL::UI::ComponentBuilder#component (method)">component</a></span>, or its alias <code>c</code>, for arbitrary component names. For personal
+widgets, <span class='object_link'><a href="OpenHAB/DSL/UI/ComponentBuilder.html#widget-instance_method" title="OpenHAB::DSL::UI::ComponentBuilder#widget (method)">widget</a></span> automatically prefixes the UID with <code>widget:</code>:</p>
 <pre class="code ruby"><code class="ruby">pages.build <span class="keyword">do</span>
   layout_page <span class="string"><span class="delimiter">&quot;</span><span class="content">ruby_custom</span><span class="delimiter">&quot;</span></span>, <span class="key">label</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Custom</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
     masonry <span class="keyword">do</span>
-      c <span class="string"><span class="delimiter">&quot;</span><span class="content">widget:my_card</span><span class="delimiter">&quot;</span></span>, <span class="key">config</span>: { <span class="string"><span class="delimiter">&quot;</span><span class="content">my_item</span><span class="delimiter">&quot;</span></span> =&gt; <span class="constant">LivingRoomLight</span> }
+      widget <span class="string"><span class="delimiter">&quot;</span><span class="content">my_card</span><span class="delimiter">&quot;</span></span>, <span class="key">config</span>: { <span class="string"><span class="delimiter">&quot;</span><span class="content">my_item</span><span class="delimiter">&quot;</span></span> =&gt; <span class="constant">LivingRoomLight</span> }
     <span class="keyword">end</span>
   <span class="keyword">end</span>
 <span class="keyword">end</span>
@@ -5486,8 +5595,70 @@ or other component names:</p>
 <p>Access pages with <code>pages["ruby_home"]</code> and enumerate them with <code>pages.each</code>. Rebuilding a page updates it by default;
 <code>pages.build(update: false)</code> rejects existing UIDs. Pages created by this script are removed when it unloads, and can be
 removed explicitly with <code>pages.remove("ruby_home")</code>. Pages owned by MainUI, configuration files, or another script can
-be read but cannot be replaced or removed. Reusable widget definitions will be supported separately; existing custom
-widgets can be referenced now.</p>
+be read but cannot be replaced or removed.</p>
+<h3 id="mainui-widgets">MainUI Widgets<a href="#mainui-widgets" aria-label="Link to heading 'MainUI Widgets'" data-heading-content="MainUI Widgets" class="header-anchor">#</a></h3>
+<p>Create reusable MainUI widgets with <span class='object_link'><a href="OpenHAB/Core/Widgets/Registry.html#build-instance_method" title="OpenHAB::Core::Widgets::Registry#build (method)">widgets.build</a></span>. Each widget has a UID,
+optional tags, a property schema, and exactly one root component. The root component is the widget itself; the builder
+does not add a wrapper component.</p>
+<pre class="code ruby"><code class="ruby">widgets.build <span class="keyword">do</span>
+  widget <span class="string"><span class="delimiter">&quot;</span><span class="content">light_card</span><span class="delimiter">&quot;</span></span>, <span class="key">tags</span>: [<span class="string"><span class="delimiter">&quot;</span><span class="content">lighting</span><span class="delimiter">&quot;</span></span>] <span class="keyword">do</span>
+    props <span class="keyword">do</span>
+      parameter <span class="symbol">:light_item</span>, <span class="symbol">:text</span>, <span class="key">label</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Light</span><span class="delimiter">&quot;</span></span>, <span class="key">context</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">item</span><span class="delimiter">&quot;</span></span>, <span class="key">required</span>: <span class="predefined-constant">true</span>
+      group <span class="symbol">:appearance</span>, <span class="key">label</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Appearance</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
+        parameter <span class="symbol">:title</span>, <span class="symbol">:text</span>, <span class="key">label</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Title</span><span class="delimiter">&quot;</span></span>, <span class="key">default</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Light</span><span class="delimiter">&quot;</span></span>
+      <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    toggle_card <span class="key">item</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">=props.light_item</span><span class="delimiter">&quot;</span></span>, <span class="key">title</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">=props.title</span><span class="delimiter">&quot;</span></span>
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+pages.build <span class="keyword">do</span>
+  layout_page <span class="string"><span class="delimiter">&quot;</span><span class="content">lighting</span><span class="delimiter">&quot;</span></span>, <span class="key">label</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Lighting</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
+    masonry <span class="keyword">do</span>
+      widget <span class="string"><span class="delimiter">&quot;</span><span class="content">light_card</span><span class="delimiter">&quot;</span></span>, <span class="key">config</span>: { <span class="string"><span class="delimiter">&quot;</span><span class="content">light_item</span><span class="delimiter">&quot;</span></span> =&gt; <span class="constant">LivingRoomLight</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span> =&gt; <span class="string"><span class="delimiter">&quot;</span><span class="content">Living Room</span><span class="delimiter">&quot;</span></span> }
+      widget <span class="string"><span class="delimiter">&quot;</span><span class="content">light_card</span><span class="delimiter">&quot;</span></span>, <span class="key">config</span>: { <span class="string"><span class="delimiter">&quot;</span><span class="content">light_item</span><span class="delimiter">&quot;</span></span> =&gt; <span class="constant">KitchenLight</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">title</span><span class="delimiter">&quot;</span></span> =&gt; <span class="string"><span class="delimiter">&quot;</span><span class="content">Kitchen</span><span class="delimiter">&quot;</span></span> }
+    <span class="keyword">end</span>
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+</code></pre>
+<p>The <code>props</code> block uses the <span class='object_link'><a href="OpenHAB/DSL/ConfigDescription/Builder.html#parameter-instance_method" title="OpenHAB::DSL::ConfigDescription::Builder#parameter (method)">parameter</a></span> DSL, including types,
+labels, defaults, required flags, numeric limits, options, item contexts, and filter criteria. Property names retain
+their spelling, including underscores. Reference them with MainUI expressions such as <code>=props.light_item</code>.
+<span class='object_link'><a href="OpenHAB/DSL/Widgets/PropertiesBuilder.html#group-instance_method" title="OpenHAB::DSL::Widgets::PropertiesBuilder#group (method)">group</a></span> blocks assign their parameters to a property group; groups cannot
+be nested. A group with <code>context: "action"</code> can provide MainUI action settings without declaring individual parameters.
+Widgets can omit <code>props</code>, define only groups, or append declarations with multiple <code>props</code> blocks.</p>
+<p>Use shared component helpers such as <code>card</code>, <code>toggle_card</code>, and <code>repeater</code> to build the widget.
+Generic <code>component</code> / <code>c</code> calls also support Framework7 and HTML roots, as well as references to other custom widgets.
+Declare slots inside the root component block:</p>
+<pre class="code ruby"><code class="ruby">widgets.build <span class="keyword">do</span>
+  widget <span class="string"><span class="delimiter">&quot;</span><span class="content">status_card</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
+    c <span class="string"><span class="delimiter">&quot;</span><span class="content">f7-card</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
+      slot(<span class="string"><span class="delimiter">&quot;</span><span class="content">header</span><span class="delimiter">&quot;</span></span>) { c <span class="string"><span class="delimiter">&quot;</span><span class="content">span</span><span class="delimiter">&quot;</span></span>, <span class="key">content</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Status</span><span class="delimiter">&quot;</span></span> }
+      slot(<span class="string"><span class="delimiter">&quot;</span><span class="content">content</span><span class="delimiter">&quot;</span></span>) { label_card <span class="key">item</span>: <span class="constant">SystemStatus</span> }
+    <span class="keyword">end</span>
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+</code></pre>
+<p>The widget, property, group, and component blocks support explicit builder arguments. With one, the block retains its
+surrounding Ruby <code>self</code>, and the builder follows the current nested context:</p>
+<pre class="code ruby"><code class="ruby">widgets.build <span class="keyword">do</span> |b|
+  b.widget <span class="string"><span class="delimiter">&quot;</span><span class="content">light_card</span><span class="delimiter">&quot;</span></span> <span class="keyword">do</span>
+    b.props <span class="keyword">do</span>
+      b.group <span class="symbol">:appearance</span> <span class="keyword">do</span>
+        b.parameter <span class="symbol">:title</span>, <span class="symbol">:text</span>, <span class="key">default</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">Light</span><span class="delimiter">&quot;</span></span>
+      <span class="keyword">end</span>
+      b.parameter <span class="symbol">:light_item</span>, <span class="symbol">:text</span>, <span class="key">context</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">item</span><span class="delimiter">&quot;</span></span>
+    <span class="keyword">end</span>
+    b.toggle_card <span class="key">item</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">=props.light_item</span><span class="delimiter">&quot;</span></span>, <span class="key">title</span>: <span class="string"><span class="delimiter">&quot;</span><span class="content">=props.title</span><span class="delimiter">&quot;</span></span>
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+</code></pre>
+<p>Look up a definition with <code>widgets["light_card"]</code>, enumerate definitions with <code>widgets.each</code>, or remove an owned widget
+with <code>widgets.remove("light_card")</code>. Rebuilding updates an owned widget by default; <code>widgets.build(update: false)</code>
+rejects existing UIDs. Definitions disappear when their script unloads. MainUI widgets and widgets from other scripts
+can be read but cannot be replaced or removed. Page and widget UIDs belong to separate namespaces, so they can share a
+name without interfering with each other.</p>
 <h2 id="file-based-rules">File Based Rules<a href="#file-based-rules" aria-label="Link to heading 'File Based Rules'" data-heading-content="File Based Rules" class="header-anchor">#</a></h2>
 <h3 id="basic-rule-structure">Basic Rule Structure<a href="#basic-rule-structure" aria-label="Link to heading 'Basic Rule Structure'" data-heading-content="Basic Rule Structure" class="header-anchor">#</a></h3>
 <p>See <span class='object_link'><a href="OpenHAB/DSL/Rules/Builder.html" title="OpenHAB::DSL::Rules::Builder (class)">OpenHAB::DSL::Rules::Builder</a></span> for full details.</p>
@@ -5827,7 +5998,7 @@ formatter = java.time.format.DateTimeFormatter.of_pattern(<span class="string"><
 </div></div>
 
         <footer>
-  Generated on Fri Dec 11 18:23:07 2026 by
+  Generated on Fri Dec 11 20:54:28 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>
