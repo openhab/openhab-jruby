@@ -1,5 +1,51 @@
 # JRuby openHAB Scripting Change Log
 
+## [v5.53.0](https://github.com/openhab/openhab-jruby/tree/v5.53.0) (2026-12-12)
+
+### Features
+
+- implement confirm for sitemap builder by [@ccutrer](https://github.com/ccutrer) in [#576](https://github.com/openhab/openhab-jruby/pull/576)
+- support nested sitemap links by [@ccutrer](https://github.com/ccutrer) in [#578](https://github.com/openhab/openhab-jruby/pull/578)
+- Infer deterministic IDs for rule modules (triggers, on_load) by [@ccutrer](https://github.com/ccutrer) with @Copilot in [#532](https://github.com/openhab/openhab-jruby/pull/532)
+- Add file path and line number to rule source metadata by [@jimtng](https://github.com/jimtng) in [#562](https://github.com/openhab/openhab-jruby/pull/562)
+- add wrappers for easily using openHAB-provided serial ports by [@ccutrer](https://github.com/ccutrer) in [#594](https://github.com/openhab/openhab-jruby/pull/594)
+- add bundler plugin for easily using the openhab gem stub by [@ccutrer](https://github.com/ccutrer) in [#602](https://github.com/openhab/openhab-jruby/pull/602)
+- rspec: log files as they load, like real openHAB by [@ccutrer](https://github.com/ccutrer) in [#609](https://github.com/openhab/openhab-jruby/pull/609)
+- rspec: add some helpful rake tasks by [@ccutrer](https://github.com/ccutrer) in [#607](https://github.com/openhab/openhab-jruby/pull/607)
+- rspec: add generic event trigger by [@ccutrer](https://github.com/ccutrer) in [#612](https://github.com/openhab/openhab-jruby/pull/612)
+- rspec: add autoload exclusion paths, and manual loading by [@ccutrer](https://github.com/ccutrer) in [#616](https://github.com/openhab/openhab-jruby/pull/616)
+- Allow configuring persistence from Item builder by [@ccutrer](https://github.com/ccutrer) in [#597](https://github.com/openhab/openhab-jruby/pull/597)
+- Introduce warm-standby background rspec instance: Thermos by [@ccutrer](https://github.com/ccutrer) in [#614](https://github.com/openhab/openhab-jruby/pull/614)
+- Add Pages Builder for programmatic MainUI page creation by [@ccutrer](https://github.com/ccutrer) in [#598](https://github.com/openhab/openhab-jruby/pull/598)
+- Widgets builder by [@ccutrer](https://github.com/ccutrer) in [#599](https://github.com/openhab/openhab-jruby/pull/599)
+
+### Bug Fixes
+
+- spec: align sitemap confirmation version expectation with implementation by [@ccutrer](https://github.com/ccutrer) with @Copilot in [#589](https://github.com/openhab/openhab-jruby/pull/589)
+- Escape shell commands in RSpec helpers by [@ccutrer](https://github.com/ccutrer) in [#591](https://github.com/openhab/openhab-jruby/pull/591)
+- do _not_ use openhab environment from ENV by [@ccutrer](https://github.com/ccutrer) in [#572](https://github.com/openhab/openhab-jruby/pull/572)
+- Copy the rspec instance clone without Karaf's cloneInstance, skipping what can't be read by [@ktgeek](https://github.com/ktgeek) in [#588](https://github.com/openhab/openhab-jruby/pull/588)
+- don't auto-close IRB stream wrappers by [@ccutrer](https://github.com/ccutrer) in [#595](https://github.com/openhab/openhab-jruby/pull/595)
+- spec: ensure that all bundles use our mock bundle resolver by [@ccutrer](https://github.com/ccutrer) in [#596](https://github.com/openhab/openhab-jruby/pull/596)
+- Fix rspec hang when a timer block raises by [@ktgeek](https://github.com/ktgeek) in [#601](https://github.com/openhab/openhab-jruby/pull/601)
+- rspec: fix mocking storage-based-type-providers with other interfaces by [@ccutrer](https://github.com/ccutrer) in [#603](https://github.com/openhab/openhab-jruby/pull/603)
+- rspec: wait for user model items and states to load by [@ccutrer](https://github.com/ccutrer) in [#604](https://github.com/openhab/openhab-jruby/pull/604)
+- rspec: fix installation of addons kar by [@ccutrer](https://github.com/ccutrer) in [#605](https://github.com/openhab/openhab-jruby/pull/605)
+- rspec: only filter the addons dir if we're not including bindings by [@ccutrer](https://github.com/ccutrer) in [#606](https://github.com/openhab/openhab-jruby/pull/606)
+- rspec: use `execute_timers` to trigger time-based rules by [@ccutrer](https://github.com/ccutrer) in [#608](https://github.com/openhab/openhab-jruby/pull/608)
+- rspec: fix file load order with nested startlevel directories by [@ccutrer](https://github.com/ccutrer) in [#610](https://github.com/openhab/openhab-jruby/pull/610)
+- make sure paths from RSpec.openhab_automation_search_paths override production files by [@ccutrer](https://github.com/ccutrer) in [#615](https://github.com/openhab/openhab-jruby/pull/615)
+- avoid duplicative unregistrations upon cleanup by [@ccutrer](https://github.com/ccutrer) in [#617](https://github.com/openhab/openhab-jruby/pull/617)
+- rspec: reset debouncers before each example by [@ccutrer](https://github.com/ccutrer) in [#618](https://github.com/openhab/openhab-jruby/pull/618)
+- bundler stub: strip -SNAPSHOT from version.properties by [@ccutrer](https://github.com/ccutrer) in [#621](https://github.com/openhab/openhab-jruby/pull/621)
+- rspec: don't persist thread local changes in each file by [@ccutrer](https://github.com/ccutrer) in [#613](https://github.com/openhab/openhab-jruby/pull/613)
+
+## New Contributors
+- @ccutrer with @Copilot made their first contribution in [#589](https://github.com/openhab/openhab-jruby/pull/589)
+- @ktgeek made their first contribution in [#588](https://github.com/openhab/openhab-jruby/pull/588)
+
+**Full Changelog**: [v5.52.1...v5.53.0](https://github.com/openhab/openhab-jruby/compare/v5.52.1...v5.53.0)
+
 ## [v5.52.1](https://github.com/openhab/openhab-jruby/tree/v5.52.1) (2026-11-09)
 
 ### Features
