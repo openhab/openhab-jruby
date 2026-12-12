@@ -54,6 +54,7 @@ function populateArchivedVersions() {
     "5.49",
     "5.50",
     "5.51",
+    "5.52",
   ]; // ARCHIVED_VERSIONS_MARKER
   const versionDropdown = $("#version-dropdown");
   archivedVersions.forEach((version) => {
