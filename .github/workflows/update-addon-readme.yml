@@ -1,0 +1,53 @@
+name: Update Add-on README
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout openhab-jruby
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4
+          bundler-cache: true
+
+      - name: Generate README
+        run: bin/rake docs:addon
+
+      - name: Checkout openhab-addons
+        uses: actions/checkout@v7
+        with:
+          repository: openhab/openhab-addons
+          path: addons
+
+      - name: Compare generated README
+        id: compare
+        run: |
+          target=addons/bundles/org.openhab.automation.jrubyscripting/README.md
+          if cmp -s tmp/README.md "$target"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            cp tmp/README.md "$target"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update pull request
+        if: steps.compare.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.OPENHAB_ADDONS_TOKEN }}
+          path: addons
+          branch: automation/update-jrubyscripting-readme
+          base: main
+          commit-message: "[jrubyscripting] Update README"
+          signoff: true
+          title: "[jrubyscripting] Update README"
+          body: Update the jrubyscripting README from openhab-jruby.
