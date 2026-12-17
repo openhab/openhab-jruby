@@ -125,6 +125,7 @@ module OpenHAB
           DSL::Items::TimedCommand.timed_commands.clear
           Timecop.return
           Mocks::PersistenceService.instance.reset
+          Mocks::ThingActions.reset
           Hooks.cache_script_extension.sharedCache.clear if DSL.shared_cache
           DSL.persistence!(nil)
         end
