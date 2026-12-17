@@ -344,6 +344,7 @@ module OpenHAB
         require "openhab/dsl"
 
         require_relative "mocks/persistence_service"
+        require_relative "mocks/thing_actions"
         require_relative "mocks/timer"
 
         # override several DSL methods
@@ -524,6 +525,29 @@ module OpenHAB
 
           sleep 0.25
         end
+      end
+
+      #
+      # Provide the actions of a thing, as its binding's thing handler would.
+      #
+      # The mock thing handlers have no actions, so `thing.actions(scope)` is `nil`, and calling an
+      # action on the thing raises `NoMethodError`, until a spec registers an object here. Actions
+      # registered this way are removed after each example.
+      #
+      # @param [Thing] thing The thing, which must have a handler (be initialized).
+      # @param [Object] actions The object to receive the action calls, such as an `instance_double`.
+      # @param [String] scope The actions scope, which is the thing's binding id unless the binding
+      #   declares another (see the `ThingActionsScope` of its actions class).
+      # @return [Object] `actions`
+      #
+      # @example
+      #   clock = things["mqtt:awtrix-ng-clock:broker:office"]
+      #   actions = mock_thing_actions(clock, double, scope: "mqtt.awtrixlight")
+      #   expect(actions).to receive(:activate_indicator).with(1, "#FF0000")
+      #   clock.actions("mqtt.awtrixlight").activate_indicator(1, "#FF0000")
+      #
+      def mock_thing_actions(thing, actions, scope: thing.uid.binding_id)
+        Mocks::ThingActions.register(thing, actions, scope)
       end
 
       # @return [String] The filename of the openHAB log.

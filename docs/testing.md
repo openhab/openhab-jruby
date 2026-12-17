@@ -229,6 +229,20 @@ OpenHAB::Log.events.level = :info
    Core actions like {OpenHAB::Core::Actions#notify}, {OpenHAB::Core::Actions::Voice#say},
    and {OpenHAB::Core::Actions::Audio#play_sound} are stubbed to only log a message
    (at debug level).
+- Thing actions come from a binding's thing handler, and the mock thing handlers
+   have none, so {OpenHAB::Core::Things::Thing#actions} is `nil` (just as it is in openHAB
+   for a handler without actions), and calling one raises `NoMethodError`. Use
+   {OpenHAB::RSpec::Helpers#mock_thing_actions} to provide an object, such as a
+   double, as a thing's actions for the rest of the example:
+
+   ```ruby
+   it "dismisses the notification" do
+     actions = mock_thing_actions(things["mqtt:awtrix-ng-clock:broker:office"], double, scope: "mqtt.awtrixlight")
+     expect(actions).to receive(:dismiss_named_notifications).with("door")
+
+     # run the rule under test
+   end
+   ```
 - You may want to avoid rules from firing while setting up the proper state for
    a test. In that case, use the {OpenHAB::RSpec::Helpers#suspend_rules} helper.
 - Item persistence is enabled by default using an in-memory store that only
