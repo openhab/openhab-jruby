@@ -896,6 +896,8 @@ module OpenHAB
                     <f:feature>openhab-core-model-thing</f:feature>
                     <f:feature>openhab-core-model-yaml</f:feature>
                     <f:feature>openhab-core-storage-json</f:feature>
+                    <!-- Required by the UI bundle for REST authentication types. -->
+                    <f:feature>openhab-core-io-rest-auth</f:feature>
                     <f:feature>openhab-core-ui-icon</f:feature>
                     <f:feature>openhab-transport-http</f:feature>
                     <f:feature>openhab-transport-serial</f:feature>
