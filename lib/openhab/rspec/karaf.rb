@@ -143,8 +143,10 @@ module OpenHAB
           java.lang.System.set_property("openhab.logdir", "#{path}/logs")
         end
         cleanup_instance
-        # we don't need a shutdown socket
+        # Disable the shutdown socket and HTTP(S) listeners for every test instance.
         java.lang.System.set_property("karaf.shutdown.port", "-1")
+        java.lang.System.set_property("org.osgi.service.http.enabled", "false")
+        java.lang.System.set_property("org.osgi.service.http.secure.enabled", "false")
         # ensure we're not logging to stdout
         java.util.logging.LogManager.log_manager.reset
 
@@ -358,10 +360,12 @@ module OpenHAB
 
       # entire bundle trees that are allowed to be installed,
       # but not started
+      # jUPnP can start its own HTTP server when Pax Web is unavailable.
       BLOCKED_BUNDLE_TREES = %w[
         org.apache.karaf.jaas
         org.apache.sshd
         org.eclipse.jetty
+        org.jupnp
         org.ops4j.pax.web
         org.openhab.automation
         org.openhab.binding
