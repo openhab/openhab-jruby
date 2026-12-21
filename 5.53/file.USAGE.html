@@ -5982,6 +5982,13 @@ The commands are prefixed with <code>openhab:jrubyscripting</code> or just <code
 </tr>
 </tbody>
 </table>
+<p>Use <code>jrubyscripting console --no-bundle [script] [options]</code> to start a console without setting <code>BUNDLE_GEMFILE</code>, running Bundler setup, or loading configured requires.
+Place the flag before the script name; options after the script name are passed to that script.
+The console still receives openHAB variables and uses the configured gem home and Ruby library paths.
+This flag applies only to the console session; dependency installation at add-on startup or configuration changes is unaffected.</p>
+<p>To execute Ruby code directly instead of loading a console script, use <code>jrubyscripting console [--no-bundle] -- &lt;ruby code&gt;</code>.
+Arguments after <code>--</code> are joined with spaces and evaluated as Ruby code.
+For example, <code>jrubyscripting console --no-bundle -- puts RUBY_VERSION</code> prints the Ruby version without loading configured requires or running Bundler setup.</p>
 <h2 id="calling-java-from-jruby">Calling Java From JRuby<a href="#calling-java-from-jruby" aria-label="Link to heading 'Calling Java From JRuby'" data-heading-content="Calling Java From JRuby" class="header-anchor">#</a></h2>
 <p>JRuby can <a href="https://github.com/jruby/jruby/wiki/CallingJavaFromJRuby">access almost any Java object</a> that's available in the current JVM.
 This is how the library is implemented internally.</p>
@@ -5998,7 +6005,7 @@ formatter = java.time.format.DateTimeFormatter.of_pattern(<span class="string"><
 </div></div>
 
         <footer>
-  Generated on Sat Dec 12 03:14:27 2026 by
+  Generated on Mon Dec 21 00:21:56 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.4.13).
 </footer>
