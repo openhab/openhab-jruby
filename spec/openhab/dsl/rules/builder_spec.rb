@@ -2222,8 +2222,11 @@ RSpec.describe OpenHAB::DSL::Rules::Builder do
       end
 
       describe "#between" do # rubocop:disable RSpec/EmptyExampleGroup
-        def self.test_it(range, expected)
-          it("works with #{range.inspect} (#{range.begin.class})", caller:) do
+        before { Timecop.freeze(Time.utc(2022, 12, 20, 12)) }
+
+        def self.test_it(description, expected)
+          it("works with #{description}", caller:) do
+            range = yield
             ran = false
             rule do
               on_load
@@ -2234,10 +2237,10 @@ RSpec.describe OpenHAB::DSL::Rules::Builder do
           end
         end
 
-        test_it(5.minutes.ago.to_local_time..5.minutes.from_now.to_local_time, true)
-        test_it(5.minutes.ago.to_local_time.to_s..5.minutes.from_now.to_local_time.to_s, true)
-        test_it(10.minutes.ago..5.minutes.ago, false)
-        test_it(1.day.ago.to_local_date..1.day.from_now.to_local_date, true)
+        test_it("LocalTime", true) { 5.minutes.ago.to_local_time..5.minutes.from_now.to_local_time }
+        test_it("time strings", true) { 5.minutes.ago.to_local_time.to_s..5.minutes.from_now.to_local_time.to_s }
+        test_it("past ZonedDateTimes", false) { 10.minutes.ago..5.minutes.ago }
+        test_it("LocalDate", true) { 1.day.ago.to_local_date..1.day.from_now.to_local_date }
       end
 
       describe "Debounce Guards" do
