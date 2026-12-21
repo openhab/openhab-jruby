@@ -1,5 +1,13 @@
 # JRuby openHAB Scripting Change Log
 
+## [v5.53.1](https://github.com/openhab/openhab-jruby/tree/v5.53.1) (2026-12-21)
+
+### Bug Fixes
+
+- prevent the test karaf instance from starting any web listeners by [@ccutrer](https://github.com/ccutrer) in [#636](https://github.com/openhab/openhab-jruby/pull/636)
+
+**Full Changelog**: [v5.53.0...v5.53.1](https://github.com/openhab/openhab-jruby/compare/v5.53.0...v5.53.1)
+
 ## [v5.53.0](https://github.com/openhab/openhab-jruby/tree/v5.53.0) (2026-12-12)
 
 ### Features
