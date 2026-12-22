@@ -12,7 +12,7 @@ require_relative "../config/openhab_dev"
 # Disabled due to part of buid / potentially refactor into classes
 # rubocop: disable Rake/MethodDefinitionInTask -- Legacy code
 namespace :openhab do
-  @openhab_version = ENV["OPENHAB_VERSION"] || "5.3.0-SNAPSHOT"
+  @openhab_version = ENV["OPENHAB_VERSION"] || "5.4.0-SNAPSHOT"
   @port_numbers = {
     ssh: { port: OpenHABDev.ssh_port, config: "org.apache.karaf.shell:sshPort" },
     lsp: { port: ENV["OPENHAB_DEV_LSP_PORT"] || 5008, config: "org.openhab.lsp:port" }
