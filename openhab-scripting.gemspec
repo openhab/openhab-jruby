@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "csv", "~> 3.0"
   spec.add_dependency "marcel", ">= 1.0", "< 3.0"
   spec.add_dependency "method_source", "~> 1.0"
-  spec.add_dependency "openhab", ">= 5.0.0", "< 5.4"
+  spec.add_dependency "openhab", ">= 5.0.0", "< 5.5"
 
   spec.files = Dir["{exe,lib}/**/*"] - ["lib/bundler-openhab-stub.rb"]
   spec.bindir = "exe"
