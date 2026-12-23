@@ -1,5 +1,13 @@
 # JRuby openHAB Scripting Change Log
 
+## [v5.53.2](https://github.com/openhab/openhab-jruby/tree/v5.53.2) (2026-12-23)
+
+### Bug Fixes
+
+- Update CI to openHAB 5.4-SNAPSHOT by [@jimtng](https://github.com/jimtng) in [#639](https://github.com/openhab/openhab-jruby/pull/639)
+
+**Full Changelog**: [v5.53.1...v5.53.2](https://github.com/openhab/openhab-jruby/compare/v5.53.1...v5.53.2)
+
 ## [v5.53.1](https://github.com/openhab/openhab-jruby/tree/v5.53.1) (2026-12-21)
 
 ### Bug Fixes
