@@ -12,7 +12,7 @@ gem "jar-dependencies", "0.4.1", platform: :jruby, require: false
 gemspec name: "openhab-scripting"
 
 group :development do
-  gem "debug", "~> 1.9", platform: :mri
+  gem "debug", "~> 1.11", platform: :mri
   gem "gem-release", "~> 2.2"
   gem "puma", "~> 8.0", platform: :mri
   gem "rackup", "~> 2.2", platform: :mri
